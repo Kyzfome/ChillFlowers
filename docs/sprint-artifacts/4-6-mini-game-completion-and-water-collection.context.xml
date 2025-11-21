@@ -1,0 +1,153 @@
+<story-context id="4-6-mini-game-completion-and-water-collection" v="1.0">
+  <metadata>
+    <epicId>4</epicId>
+    <storyId>4.6</storyId>
+    <title>Mini-Game Completion and Water Collection</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T12:45:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/4-6-mini-game-completion-and-water-collection.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>the mini-game to complete when I catch 10 drops</iWant>
+    <soThat>I can collect water and return to flower growing</soThat>
+    <tasks>
+      <task id="1" description="Detect bucket full state">
+        <subtask>Check if bucketFillLevel >= BUCKET_MAX_CAPACITY</subtask>
+        <subtask>Trigger completion logic when bucket is full</subtask>
+        <subtask>Prevent further drop spawning when bucket is full</subtask>
+      </task>
+      <task id="2" description="Add water to game resources">
+        <subtask>Call setWater function from GameContext</subtask>
+        <subtask>Increase water by appropriate amount (e.g., 1 or 3)</subtask>
+        <subtask>Update game state correctly</subtask>
+      </task>
+      <task id="3" description="Complete mini-game and close modal">
+        <subtask>Close modal automatically when bucket is full</subtask>
+        <subtask>Stop raindrop spawning when bucket is full</subtask>
+        <subtask>Reset game state for next play</subtask>
+      </task>
+      <task id="4" description="Add visual feedback for completion">
+        <subtask>Show success message or animation</subtask>
+        <subtask>Visual feedback shows water collection</subtask>
+        <subtask>Feedback should be satisfying</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I catch 10 drops</given>
+      <when>the bucket is full</when>
+      <then>
+        <condition>Mini-game completes automatically</condition>
+        <condition>Success feedback appears (animation/sound)</condition>
+        <condition>Modal closes automatically (or after short delay)</condition>
+        <condition>Water is added to inventory (water += 10)</condition>
+        <condition>Video background resumes</condition>
+        <condition>I return to main flower view</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 4.6: Mini-Game Completion and Water Collection</section>
+        <snippet>As a player, I want the mini-game to complete when I catch 10 drops, so that I can collect water and return to flower growing. Check: if (dropsCaught >= 10) { completeGame() }. Dispatch action: { type: 'ADD_WATER', payload: { amount: 10 } }. Success animation: Framer Motion. Auto-close: setTimeout(() => closeModal(), 1000). Resume video: dispatch({ type: 'RESUME_VIDEO' }).</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>State Management</section>
+        <snippet>React Context API for global state management. GameContext provides water resource state and setWater function.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR3.1: Water Collection Mini-Game</section>
+        <snippet>Mini-game shall complete when bucket is full (10 drops). Water shall be added to game resources when mini-game completes.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+        <kind>component</kind>
+        <symbol>CatchTheDrops</symbol>
+        <reason>Component to be modified - add completion detection and water collection</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+        <kind>component</kind>
+        <symbol>WaterMiniGameModal</symbol>
+        <reason>Component to be modified - handle completion and modal closing</reason>
+      </artifact>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be verified - ensure setWater function is available</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useEffect" version="React 18+" required="true">Completion detection and cleanup</package>
+        <package name="useState" version="React 18+" required="true">Completion state</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="completion-trigger">
+      <description>Mini-game must complete when bucketFillLevel >= 10 (BUCKET_MAX_CAPACITY)</description>
+    </constraint>
+    <constraint type="water-amount">
+      <description>Water must be added to game resources when mini-game completes (amount: 10 or based on bucket capacity)</description>
+    </constraint>
+    <constraint type="modal-close">
+      <description>Modal must close automatically when bucket is full (after short delay for feedback)</description>
+    </constraint>
+    <constraint type="spawn-stop">
+      <description>Raindrop spawning must stop when bucket is full</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+      <symbol>CatchTheDrops</symbol>
+      <note>Component must detect bucket full state, trigger completion callback, and stop spawning when full</note>
+    </interface>
+    <interface>
+      <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+      <symbol>WaterMiniGameModal</symbol>
+      <note>Modal must handle completion, add water to resources, show feedback, and close automatically</note>
+    </interface>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Context must provide setWater function for adding water to resources</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: mini-game completes, water added, modal closes. Test bucket full state triggers completion correctly. Verify game state updates correctly.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify mini-game completes when bucket is full</idea>
+      <idea ac="AC1">Manually verify water is added to game resources</idea>
+      <idea ac="AC1">Manually verify modal closes automatically</idea>
+      <idea ac="AC1">Manually verify video background resumes</idea>
+      <idea ac="AC1">Manually verify game state updates correctly</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

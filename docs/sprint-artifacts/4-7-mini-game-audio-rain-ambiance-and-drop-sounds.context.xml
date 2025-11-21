@@ -1,0 +1,142 @@
+<story-context id="4-7-mini-game-audio-rain-ambiance-and-drop-sounds" v="1.0">
+  <metadata>
+    <epicId>4</epicId>
+    <storyId>4.7</storyId>
+    <title>Mini-Game Audio (Rain Ambiance and Drop Sounds)</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T13:00:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/4-7-mini-game-audio-rain-ambiance-and-drop-sounds.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>meditative rain sounds during the mini-game</iWant>
+    <soThat>I can enjoy a calming audio experience</soThat>
+    <tasks>
+      <task id="1" description="Add rain ambiance sound">
+        <subtask>Load rain ambiance audio file</subtask>
+        <subtask>Play rain ambiance when modal opens</subtask>
+        <subtask>Loop rain ambiance sound</subtask>
+        <subtask>Stop rain ambiance when modal closes</subtask>
+        <subtask>Set appropriate volume (calm and meditative)</subtask>
+      </task>
+      <task id="2" description="Add drop catch sound">
+        <subtask>Load drop catch audio file</subtask>
+        <subtask>Play drop catch sound when drop is caught</subtask>
+        <subtask>Set appropriate volume (soft and satisfying)</subtask>
+        <subtask>Handle multiple rapid catches gracefully</subtask>
+      </task>
+      <task id="3" description="Integrate audio with mini-game">
+        <subtask>Play rain ambiance on modal open</subtask>
+        <subtask>Play drop sound on catch (in click handler)</subtask>
+        <subtask>Stop rain ambiance on modal close</subtask>
+        <subtask>Clean up audio on component unmount</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>the mini-game is active</given>
+      <when>I play the mini-game</when>
+      <then>
+        <condition>Rain ambiance sound playing in background (looping)</condition>
+        <condition>Soft drop sound when I catch a drop</condition>
+        <condition>Sounds are calm and meditative</condition>
+        <condition>Audio can be muted/unmuted (optional for this story)</condition>
+        <condition>Volume is adjustable (optional for this story)</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 4.7: Mini-Game Audio (Rain Ambiance and Drop Sounds)</section>
+        <snippet>As a player, I want meditative rain sounds during the mini-game, so that I can enjoy a calming audio experience. Rain sound: new Audio('/sounds/rain-ambience.mp3').play() (loop). Drop sound: new Audio('/sounds/drop-catch.mp3').play(). Audio context: useAudio hook. Volume control: audio.volume = 0.7. Mute toggle: settings integration (future).</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Audio API</section>
+        <snippet>HTML5 Audio API for sound effects and ambient audio. Audio files in public/sounds directory. Audio playback managed with React useEffect hooks.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR3.1: Water Collection Mini-Game</section>
+        <snippet>Mini-game shall have meditative rain sounds. Rain ambiance shall loop continuously. Drop catch sounds shall play on each catch.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+        <kind>component</kind>
+        <symbol>WaterMiniGameModal</symbol>
+        <reason>Component to be modified - add rain ambiance playback</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+        <kind>component</kind>
+        <symbol>CatchTheDrops</symbol>
+        <reason>Component to be modified - add drop catch sound</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useEffect" version="React 18+" required="true">Audio lifecycle management</package>
+        <package name="useRef" version="React 18+" required="true">Audio element references</package>
+      </ecosystem>
+      <ecosystem name="browser">
+        <package name="HTML5 Audio API" version="Browser API" required="true">Audio playback API</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="audio-files">
+      <description>Audio files must be placed in public/sounds directory (rain-ambience.mp3, drop-catch.mp3)</description>
+    </constraint>
+    <constraint type="rain-ambiance">
+      <description>Rain ambiance must loop continuously during mini-game</description>
+    </constraint>
+    <constraint type="drop-sound">
+      <description>Drop catch sound must play on each catch</description>
+    </constraint>
+    <constraint type="volume">
+      <description>Audio volume should be set to meditative level (e.g., 0.7)</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+      <symbol>WaterMiniGameModal</symbol>
+      <note>Modal must play rain ambiance when opened, loop it continuously, and stop it when closed</note>
+    </interface>
+    <interface>
+      <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+      <symbol>CatchTheDrops</symbol>
+      <note>Component must play drop catch sound when drop is caught</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: rain ambiance plays/loops, drop sound plays on catch. Test audio files need to be added to public/sounds directory. Audio files can be placeholders for now.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify rain ambiance plays and loops</idea>
+      <idea ac="AC1">Manually verify drop sound plays on catch</idea>
+      <idea ac="AC1">Manually verify sounds are calm and meditative</idea>
+      <idea ac="AC1">Test audio stops when modal closes</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

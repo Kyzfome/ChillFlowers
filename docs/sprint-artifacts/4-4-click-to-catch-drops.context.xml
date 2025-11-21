@@ -1,0 +1,135 @@
+<story-context id="4-4-click-to-catch-drops" v="1.0">
+  <metadata>
+    <epicId>4</epicId>
+    <storyId>4.4</storyId>
+    <title>Click to Catch Drops</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T12:15:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/4-4-click-to-catch-drops.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>to click raindrops to catch them</iWant>
+    <soThat>I can fill the bucket with water</soThat>
+    <tasks>
+      <task id="1" description="Add click handler to canvas">
+        <subtask>Add onClick event handler to canvas element</subtask>
+        <subtask>Calculate click position (x, y) relative to canvas</subtask>
+        <subtask>Handle canvas coordinates correctly (account for scaling/offset)</subtask>
+      </task>
+      <task id="2" description="Implement hit detection">
+        <subtask>Check if click position is within raindrop radius</subtask>
+        <subtask>Calculate distance from click to raindrop center</subtask>
+        <subtask>Find nearest raindrop if multiple overlap</subtask>
+        <subtask>Only catch one raindrop per click</subtask>
+      </task>
+      <task id="3" description="Remove clicked raindrop">
+        <subtask>Remove raindrop from raindrops array when clicked</subtask>
+        <subtask>Update raindrop count (prepare for Story 4.5)</subtask>
+        <subtask>Handle multiple simultaneous clicks gracefully</subtask>
+      </task>
+      <task id="4" description="Add visual feedback">
+        <subtask>Show particle effect or animation when drop is caught</subtask>
+        <subtask>Visual feedback should be visible and satisfying</subtask>
+        <subtask>Feedback should not interfere with gameplay</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>raindrops are falling</given>
+      <when>I click on a raindrop</when>
+      <then>
+        <condition>Drop is removed from screen</condition>
+        <condition>Drop count increases (Story 4.5)</condition>
+        <condition>Visual feedback shows successful catch</condition>
+        <condition>Sound effect plays (soft drop sound) - optional for Story 4.4</condition>
+        <condition>Bucket fill level increases (Story 4.5)</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 4.4: Click to Catch Drops</section>
+        <snippet>As a player, I want to click raindrops to catch them, so that I can fill the bucket with water. Click handler: handleCanvasClick(e). Calculate click position: getBoundingClientRect(). Check collision: distance(drop.position, clickPosition) &lt; drop.radius. Remove drop from array.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Canvas API for Mini-Game</section>
+        <snippet>Canvas API for event handling. Mouse click events on canvas. Coordinate calculation for hit detection. Distance-based collision detection.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR3.1: Water Collection Mini-Game</section>
+        <snippet>Mini-game shall allow clicking raindrops to catch them. Click detection must work correctly. Visual feedback must show successful catch.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+        <kind>component</kind>
+        <symbol>CatchTheDrops</symbol>
+        <reason>Component to be modified - add click handler and hit detection logic</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useState" version="React 18+" required="true">Raindrop array state and caught count</package>
+        <package name="useRef" version="React 18+" required="true">Canvas ref and event handling</package>
+      </ecosystem>
+      <ecosystem name="browser">
+        <package name="Canvas API" version="HTML5" required="true">HTML5 Canvas API for event handling</package>
+        <package name="Mouse Events" version="Browser API" required="true">Mouse click events on canvas</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="hit-detection">
+      <description>Click detection must account for canvas coordinates (scaling/offset)</description>
+    </constraint>
+    <constraint type="collision-detection">
+      <description>Hit detection must use raindrop radius for click area (distance-based)</description>
+    </constraint>
+    <constraint type="single-catch">
+      <description>Only one raindrop per click (nearest if multiple overlap)</description>
+    </constraint>
+    <constraint type="visual-feedback">
+      <description>Visual feedback must be immediate and satisfying (particle effect or animation)</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+      <symbol>CatchTheDrops</symbol>
+      <note>Component must handle click events on canvas, calculate click position relative to canvas, detect hits on raindrops, remove clicked raindrop from array, and show visual feedback</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: click detection, hit detection, raindrop removal, visual feedback. Test on different screen sizes. Test with multiple overlapping raindrops.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify click detection works correctly</idea>
+      <idea ac="AC1">Manually verify raindrop is removed when clicked</idea>
+      <idea ac="AC1">Manually verify visual feedback shows successful catch</idea>
+      <idea ac="AC1">Test with multiple overlapping raindrops (only one caught)</idea>
+      <idea ac="AC1">Test on different screen sizes</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

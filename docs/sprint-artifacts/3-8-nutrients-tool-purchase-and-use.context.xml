@@ -1,0 +1,156 @@
+<story-context id="3-8-nutrients-tool-purchase-and-use" v="1.0">
+  <metadata>
+    <epicId>3</epicId>
+    <storyId>3.8</storyId>
+    <title>Nutrients Tool - Purchase and Use</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T11:15:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/3-8-nutrients-tool-purchase-and-use.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>to purchase and use nutrients on the flower</iWant>
+    <soThat>I can progress the flower using earned currency</soThat>
+    <tasks>
+      <task id="1" description="Add nutrients purchase and usage function to GameContext">
+        <subtask>Create useNutrients function in GameContext</subtask>
+        <subtask>Decrease currency by price amount (e.g., 10)</subtask>
+        <subtask>Call advanceGrowth function when nutrients are used</subtask>
+        <subtask>Prevent nutrients usage when currency < price</subtask>
+      </task>
+      <task id="2" description="Connect Nutrients tool button to nutrients usage">
+        <subtask>Add useNutrients function call to Nutrients button</subtask>
+        <subtask>Handle nutrients usage from button click</subtask>
+        <subtask>Update currency display after usage</subtask>
+      </task>
+      <task id="3" description="Add visual feedback for nutrients usage">
+        <subtask>Add nutrients animation on Flower component</subtask>
+        <subtask>Show visual indicator when nutrients are used</subtask>
+        <subtask>Ensure animation is visible over video</subtask>
+      </task>
+      <task id="4" description="Test nutrients usage functionality">
+        <subtask>Verify currency decreases when nutrients are used</subtask>
+        <subtask>Verify flower growth advances when nutrients are used</subtask>
+        <subtask>Verify visual feedback shows nutrients usage</subtask>
+        <subtask>Verify button disables when currency becomes insufficient</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I have enough currency (≥ price)</given>
+      <when>I click the nutrients tool on the flower</when>
+      <then>
+        <condition>Currency is deducted (currency -= price)</condition>
+        <condition>Nutrients are applied to flower</condition>
+        <condition>Flower grows slightly (progress increases)</condition>
+        <condition>Visual feedback shows nutrients being applied</condition>
+        <condition>Currency balance updates in real-time</condition>
+        <condition>Button disables if currency insufficient</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 3.8: Nutrients Tool - Purchase and Use</section>
+        <snippet>As a player, I want to purchase and use nutrients on the flower, so that I can progress the flower using earned currency. Dispatch action: { type: 'PURCHASE_NUTRIENTS', payload: { price } }. Check currency before purchase. Update flower progress. Use Framer Motion for nutrient application animation.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>State Management</section>
+        <snippet>React Context API for global state management. GameContext provides currency state and advanceGrowth function. Component-based structure with React.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR2.8: Nutrients Tool Purchase</section>
+        <snippet>Nutrients tool shall deduct currency when purchased. Flower shall grow slightly (progress increases) when nutrients are used. Visual feedback shall show nutrients being applied. Currency balance shall update in real-time.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be modified - add useNutrients function</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/ToolPanel/ToolPanel.jsx</path>
+        <kind>component</kind>
+        <symbol>ToolPanel</symbol>
+        <reason>Component to be modified - connect nutrients usage to button</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/Flower/Flower.jsx</path>
+        <kind>component</kind>
+        <symbol>Flower</symbol>
+        <reason>Component to be modified - add nutrients animation</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useCallback" version="React 18+" required="true">Nutrients usage function</package>
+        <package name="useState" version="React 18+" required="true">Nutrients animation state</package>
+      </ecosystem>
+      <ecosystem name="framer-motion">
+        <package name="framer-motion" version="latest" required="false">Animation library for nutrients animation (optional for Story 3.8)</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>React Context API must be used for state management (architecture decision)</description>
+    </constraint>
+    <constraint type="currency-deduction">
+      <description>Currency must decrease by price amount (e.g., 10) when nutrients are purchased</description>
+    </constraint>
+    <constraint type="growth-advancement">
+      <description>Flower growth must advance (via advanceGrowth function) when nutrients are used</description>
+    </constraint>
+    <constraint type="visual-feedback">
+      <description>Visual feedback must show nutrients animation when nutrients are used</description>
+    </constraint>
+    <constraint type="currency-check">
+      <description>Nutrients usage must be prevented when currency < price</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Must provide useNutrients function that decreases currency by price and calls advanceGrowth</note>
+    </interface>
+    <interface>
+      <path>src/components/Flower/Flower.jsx</path>
+      <symbol>Flower</symbol>
+      <note>Must show nutrients animation when nutrients are used</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: currency decreases, flower growth advances, visual feedback shows. Test nutrients usage with different currency amounts.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify currency decreases by price when nutrients are used</idea>
+      <idea ac="AC1">Manually verify flower growth advances when nutrients are used</idea>
+      <idea ac="AC1">Manually verify visual feedback shows nutrients being applied</idea>
+      <idea ac="AC1">Manually verify currency balance updates in real-time</idea>
+      <idea ac="AC1">Manually verify button disables when currency becomes insufficient</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

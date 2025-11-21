@@ -1,0 +1,149 @@
+<story-context id="4-2-mini-game-canvas-setup" v="1.0">
+  <metadata>
+    <epicId>4</epicId>
+    <storyId>4.2</storyId>
+    <title>Mini-Game Canvas Setup</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T11:45:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/4-2-mini-game-canvas-setup.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>a canvas area for the mini-game</iWant>
+    <soThat>I can interact with falling raindrops</soThat>
+    <tasks>
+      <task id="1" description="Create canvas component/hook for mini-game">
+        <subtask>Create CatchTheDrops component</subtask>
+        <subtask>Add canvas element to game area</subtask>
+        <subtask>Set up canvas context (2D)</subtask>
+        <subtask>Configure canvas dimensions</subtask>
+      </task>
+      <task id="2" description="Make canvas responsive">
+        <subtask>Calculate canvas size based on container</subtask>
+        <subtask>Update canvas dimensions on window resize</subtask>
+        <subtask>Maintain aspect ratio (16:9 or 4:3)</subtask>
+        <subtask>Handle mobile/tablet/desktop screen sizes</subtask>
+      </task>
+      <task id="3" description="Set up canvas rendering loop">
+        <subtask>Use requestAnimationFrame for 60fps rendering</subtask>
+        <subtask>Create render loop function</subtask>
+        <subtask>Clear canvas before each frame</subtask>
+        <subtask>Prepare for drops and bucket rendering</subtask>
+      </task>
+      <task id="4" description="Integrate canvas into WaterMiniGameModal">
+        <subtask>Replace placeholder with canvas element</subtask>
+        <subtask>Connect canvas to game area container</subtask>
+        <subtask>Ensure canvas is properly mounted/unmounted</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>the mini-game modal is open</given>
+      <when>I view the game area</when>
+      <then>
+        <condition>Canvas element covering game area</condition>
+        <condition>Canvas is responsive (adapts to screen size)</condition>
+        <condition>Canvas maintains aspect ratio</condition>
+        <condition>Canvas is ready to render drops and bucket</condition>
+        <condition>Canvas has proper dimensions (width/height)</condition>
+        <condition>Canvas supports 60fps rendering (requestAnimationFrame)</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 4.2: Mini-Game Canvas Setup</section>
+        <snippet>As a player, I want a canvas area for the mini-game, so that I can interact with falling raindrops. Use HTML5 Canvas API. Canvas ref: canvasRef. Context: canvas.getContext('2d'). Size: responsive, e.g., w-full h-[400px] (Tailwind). Handle resize events.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Canvas API for Mini-Game</section>
+        <snippet>Canvas API for 60fps rendering. requestAnimationFrame for smooth animations. Canvas sizing/responsiveness handling. Component-based structure with React.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR3.1: Water Collection Mini-Game</section>
+        <snippet>Mini-game shall use Canvas API for 60fps rendering. Canvas shall be responsive and maintain aspect ratio. Canvas shall support rendering of drops and bucket.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+        <kind>component</kind>
+        <symbol>CatchTheDrops</symbol>
+        <reason>Component to be created - canvas component for mini-game</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+        <kind>component</kind>
+        <symbol>WaterMiniGameModal</symbol>
+        <reason>Component to be modified - integrate CatchTheDrops component</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useRef" version="React 18+" required="true">Canvas ref management</package>
+        <package name="useEffect" version="React 18+" required="true">Canvas setup and cleanup</package>
+      </ecosystem>
+      <ecosystem name="browser">
+        <package name="Canvas API" version="HTML5" required="true">HTML5 Canvas API for 60fps rendering</package>
+        <package name="requestAnimationFrame" version="Browser API" required="true">60fps rendering loop</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>Canvas API must be used for 60fps rendering (architecture decision)</description>
+    </constraint>
+    <constraint type="performance">
+      <description>Canvas must support 60fps rendering using requestAnimationFrame</description>
+    </constraint>
+    <constraint type="responsive">
+      <description>Canvas must be responsive and maintain aspect ratio</description>
+    </constraint>
+    <constraint type="canvas-dimensions">
+      <description>Canvas must have proper dimensions (width/height) matching container size</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+      <symbol>CatchTheDrops</symbol>
+      <note>Component must render canvas element with 2D context, handle resize, and provide render loop with requestAnimationFrame</note>
+    </interface>
+    <interface>
+      <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+      <symbol>WaterMiniGameModal</symbol>
+      <note>Modal must integrate CatchTheDrops component in game area container</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: canvas renders, responsive design, aspect ratio, 60fps. Test canvas on different screen sizes. Check frame rate with browser DevTools.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify canvas element covers game area</idea>
+      <idea ac="AC1">Manually verify canvas is responsive (adapts to screen size)</idea>
+      <idea ac="AC1">Manually verify canvas maintains aspect ratio</idea>
+      <idea ac="AC1">Manually verify canvas has proper dimensions</idea>
+      <idea ac="AC1">Check frame rate with browser DevTools (should be ~60fps)</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

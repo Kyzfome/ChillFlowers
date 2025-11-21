@@ -1,0 +1,136 @@
+<story-context id="3-2-water-tool-button-and-display" v="1.0">
+  <metadata>
+    <epicId>3</epicId>
+    <storyId>3.2</storyId>
+    <title>Water Tool - Button and Display</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T09:45:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/3-2-water-tool-button-and-display.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>a water tool button showing my water level</iWant>
+    <soThat>I know how much water I have available</soThat>
+    <tasks>
+      <task id="1" description="Connect Water tool button to GameContext">
+        <subtask>Import useGameContext hook</subtask>
+        <subtask>Get water state from GameContext</subtask>
+        <subtask>Display water amount on button</subtask>
+      </task>
+      <task id="2" description="Update Water tool button display">
+        <subtask>Show water amount as number (e.g., "5")</subtask>
+        <subtask>Show water icon (💧)</subtask>
+        <subtask>Style button appropriately (blue background)</subtask>
+        <subtask>Ensure responsive design (works on mobile/tablet/desktop)</subtask>
+      </task>
+      <task id="3" description="Test Water tool button display">
+        <subtask>Verify water amount is displayed</subtask>
+        <subtask>Verify water amount updates from GameContext</subtask>
+        <subtask>Verify button is styled correctly</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I am viewing the tool panel</given>
+      <when>I look at the water tool</when>
+      <then>
+        <condition>Water icon (droplet)</condition>
+        <condition>Current water level displayed (e.g., "5/10")</condition>
+        <condition>Button is clickable</condition>
+        <condition>Visual indicator when water is low</condition>
+        <condition>Button disabled state when water is 0</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 3.2: Water Tool - Button and Display</section>
+        <snippet>As a player, I want a water tool button showing my water level, so that I know how much water I have available. Use React Context to access water state. Display: {water}/{maxWater}. Disabled: disabled={water === 0}.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>State Management</section>
+        <snippet>React Context API for global state management. GameContext provides water state. Component-based structure with React.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR2.2: Water Tool</section>
+        <snippet>Water tool button shall display current water level. Button shall be disabled when water is 0. Water level shall be displayed as number (e.g., "5/10").</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/ToolPanel/ToolPanel.jsx</path>
+        <kind>component</kind>
+        <symbol>ToolPanel</symbol>
+        <reason>Component to be modified - connect Water button to GameContext and display water amount</reason>
+      </artifact>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context used - water state already implemented</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useContext" version="React 18+" required="true">Access game context</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>React Context API must be used for state management (architecture decision)</description>
+    </constraint>
+    <constraint type="water-display">
+      <description>Water amount must be displayed as number (e.g., "5" or "5/10")</description>
+    </constraint>
+    <constraint type="disabled-state">
+      <description>Button must be disabled when water is 0</description>
+    </constraint>
+    <constraint type="visual-indicator">
+      <description>Visual indicator must be shown when water is low</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Must provide water state (already implemented in Story 2.3)</note>
+    </interface>
+    <interface>
+      <path>src/components/ToolPanel/ToolPanel.jsx</path>
+      <symbol>ToolPanel</symbol>
+      <note>Must connect to GameContext and display water amount on Water button</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: water amount is displayed, updates from GameContext. Test water amount display on different screen sizes.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify water icon is displayed</idea>
+      <idea ac="AC1">Manually verify water level is displayed (e.g., "5/10")</idea>
+      <idea ac="AC1">Manually verify button is clickable</idea>
+      <idea ac="AC1">Manually verify visual indicator when water is low</idea>
+      <idea ac="AC1">Manually verify button disabled state when water is 0</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

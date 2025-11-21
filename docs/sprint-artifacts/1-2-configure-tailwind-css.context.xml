@@ -1,0 +1,146 @@
+<story-context id="1-2-configure-tailwind-css" v="1.0">
+  <metadata>
+    <epicId>1</epicId>
+    <storyId>1.2</storyId>
+    <title>Configure Tailwind CSS</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T08:45:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/1-2-configure-tailwind-css.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>developer</asA>
+    <iWant>Tailwind CSS configured in the project</iWant>
+    <soThat>I can rapidly style components with utility classes</soThat>
+    <tasks>
+      <task id="1" description="Install Tailwind CSS dependencies">
+        <subtask>Install tailwindcss, postcss, and autoprefixer as dev dependencies</subtask>
+        <subtask>Verify packages are added to package.json</subtask>
+      </task>
+      <task id="2" description="Initialize Tailwind configuration">
+        <subtask>Run `npx tailwindcss init -p` to create config files</subtask>
+        <subtask>Verify `tailwind.config.js` is created</subtask>
+        <subtask>Verify `postcss.config.js` is created</subtask>
+      </task>
+      <task id="3" description="Configure Tailwind content paths">
+        <subtask>Update `tailwind.config.js` with content paths: `['./index.html', './src/**/*.{js,jsx}']`</subtask>
+        <subtask>Verify content paths match project structure</subtask>
+      </task>
+      <task id="4" description="Add Tailwind directives to CSS">
+        <subtask>Add `@tailwind base;`, `@tailwind components;`, `@tailwind utilities;` to `src/index.css`</subtask>
+        <subtask>Remove or replace default styles if needed</subtask>
+      </task>
+      <task id="5" description="Verify Tailwind works in components">
+        <subtask>Add Tailwind utility classes to App.jsx</subtask>
+        <subtask>Verify styles are applied correctly</subtask>
+        <subtask>Verify development server still works</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>The React project is initialized</given>
+      <when>I configure Tailwind CSS</when>
+      <then>
+        <condition>Tailwind CSS and PostCSS installed</condition>
+        <condition>tailwind.config.js configured with content paths</condition>
+        <condition>postcss.config.js configured</condition>
+        <condition>Tailwind directives in main CSS file</condition>
+        <condition>Tailwind classes work in React components</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 1.2: Configure Tailwind CSS</section>
+        <snippet>As a developer, I want Tailwind CSS configured in the project, so that I can rapidly style components with utility classes. Use: `npm install -D tailwindcss postcss autoprefixer`. Initialize: `npx tailwindcss init -p`.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>ADR-005: Tailwind CSS for Styling</section>
+        <snippet>Decision to use Tailwind CSS for utility-first styling. Tailwind provides rapid UI development, consistent design system, and seamless integration with React and Vite. Perfect for "Minimal Zen Garden" aesthetic.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Styling</section>
+        <snippet>Tailwind CSS configured with content paths: `['./index.html', './src/**/*.{js,jsx}']`. Tailwind directives added to main CSS file. Vite handles PostCSS processing automatically.</snippet>
+      </doc>
+      <doc>
+        <path>docs/ux-design-specification.md</path>
+        <title>ChillFlowers UX Design Specification</title>
+        <section>Design Direction: Minimal Zen Garden</section>
+        <snippet>"Minimal Zen Garden" aesthetic using Tailwind CSS utility classes. Gallery approach with unobtrusive UI, natural harmony, and meditative flow. Tailwind enables rapid styling with consistent design system.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>package.json</path>
+        <kind>config</kind>
+        <symbol>package.json</symbol>
+        <reason>Dependencies will be added here for Tailwind CSS, PostCSS, and Autoprefixer</reason>
+      </artifact>
+      <artifact>
+        <path>src/index.css</path>
+        <kind>stylesheet</kind>
+        <symbol>index.css</symbol>
+        <reason>Tailwind directives will be added to this file</reason>
+      </artifact>
+      <artifact>
+        <path>src/App.jsx</path>
+        <kind>component</kind>
+        <symbol>App</symbol>
+        <reason>Will test Tailwind classes in this component for verification</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="npm">
+        <package name="tailwindcss" version="latest" required="true">Utility-first CSS framework</package>
+        <package name="postcss" version="latest" required="true">CSS processing tool</package>
+        <package name="autoprefixer" version="latest" required="true">PostCSS plugin for vendor prefixes</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>Tailwind CSS must be used for styling (ADR-005)</description>
+    </constraint>
+    <constraint type="architecture">
+      <description>Utility-first approach for rapid styling and consistent design system</description>
+    </constraint>
+    <constraint type="integration">
+      <description>Vite handles PostCSS processing automatically - no additional configuration needed</description>
+    </constraint>
+    <constraint type="content-paths">
+      <description>Content paths must include: `['./index.html', './src/**/*.{js,jsx}']`</description>
+    </constraint>
+    <constraint type="prerequisite">
+      <description>Story 1.1 must be completed - React + Vite project must be initialized</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <!-- No existing interfaces - configuration story -->
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (configuration setup). Verification is manual: Tailwind classes work in components, dev server works. Testing infrastructure will be set up in later stories if needed.</standards>
+    <locations>
+      <!-- No test locations yet - configuration story -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify Tailwind utility classes work in App.jsx component</idea>
+      <idea ac="AC1">Verify development server still runs without errors after Tailwind configuration</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

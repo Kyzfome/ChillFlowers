@@ -1,0 +1,142 @@
+<story-context id="5-3-achievement-system-tracking-and-detection" v="1.0">
+  <metadata>
+    <epicId>5</epicId>
+    <storyId>5.3</storyId>
+    <title>Achievement System - Tracking and Detection</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T13:30:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/5-3-achievement-system-tracking-and-detection.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>to earn achievements as I progress</iWant>
+    <soThat>I feel recognized for my accomplishments</soThat>
+    <tasks>
+      <task id="1" description="Define achievement data structure">
+        <subtask>Define achievement object (id, name, description, condition, unlocked, unlockedAt)</subtask>
+        <subtask>Create achievement list/array</subtask>
+        <subtask>Define achievement conditions (e.g., "First Petals", "First Flower")</subtask>
+      </task>
+      <task id="2" description="Add achievement state to GameContext">
+        <subtask>Add achievements array to GameContext state</subtask>
+        <subtask>Add achievement tracking logic</subtask>
+        <subtask>Initialize achievements as locked</subtask>
+      </task>
+      <task id="3" description="Implement achievement detection logic">
+        <subtask>Check achievement conditions when game state changes</subtask>
+        <subtask>Detect when conditions are met (e.g., stage reached, flower grown)</subtask>
+        <subtask>Unlock achievements when conditions are met</subtask>
+        <subtask>Store unlock timestamp</subtask>
+      </task>
+      <task id="4" description="Track achievement conditions">
+        <subtask>Track flower growth stages reached</subtask>
+        <subtask>Track total flowers grown (future - Epic 6)</subtask>
+        <subtask>Track currency earned (future)</subtask>
+        <subtask>Track tools used (future)</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I am playing the game</given>
+      <when>I reach certain milestones</when>
+      <then>
+        <condition>Achievements are automatically detected</condition>
+        <condition>Achievement conditions are tracked</condition>
+        <condition>Achievements unlock when conditions are met</condition>
+        <condition>Achievement data is stored in game state</condition>
+        <condition>Achievements persist between sessions (via local storage - future story)</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 5.3: Achievement System - Tracking and Detection</section>
+        <snippet>As a player, I want to earn achievements as I progress, so that I feel recognized for my accomplishments. Achievement state: achievements: [{ id, unlocked, unlockedAt }]. Check conditions: checkAchievements(state). Dispatch: { type: 'UNLOCK_ACHIEVEMENT', payload: { id } }. Store in local storage (Story 7.1). Example achievements: "First Petals", "First Flower", "Five Flowers".</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>State Management</section>
+        <snippet>React Context API for global state management. GameContext provides achievement state and tracking logic.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR5: Achievement System</section>
+        <snippet>Achievement system shall track milestones and unlock achievements when conditions are met. Achievements shall be stored in game state.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/utils/achievements.js</path>
+        <kind>utility</kind>
+        <symbol>achievements</symbol>
+        <reason>Utility file to be created - achievement definitions and condition checking logic</reason>
+      </artifact>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be modified - add achievement state and detection logic</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useState" version="React 18+" required="true">Achievement state management</package>
+        <package name="useEffect" version="React 18+" required="true">Achievement detection on state changes</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="achievement-detection">
+      <description>Achievements must be automatically detected when conditions are met</description>
+    </constraint>
+    <constraint type="achievement-tracking">
+      <description>Achievement conditions must be tracked when game state changes</description>
+    </constraint>
+    <constraint type="achievement-storage">
+      <description>Achievement data must be stored in game state</description>
+    </constraint>
+    <constraint type="achievement-unlock">
+      <description>Achievements must unlock when conditions are met and store unlock timestamp</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/utils/achievements.js</path>
+      <symbol>achievements</symbol>
+      <note>Utility must define achievement objects with id, name, description, condition, and provide checking functions</note>
+    </interface>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Context must provide achievement state, detection logic, and unlock function</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: achievements detected, unlocked, stored correctly. Test with different achievement conditions. Test achievement unlocking with different game states.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify achievements are automatically detected</idea>
+      <idea ac="AC1">Manually verify achievements unlock when conditions are met</idea>
+      <idea ac="AC1">Manually verify achievement data is stored correctly</idea>
+      <idea ac="AC1">Test with different achievement conditions</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

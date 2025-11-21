@@ -1,0 +1,127 @@
+# Workflow Status for ChillFlowers
+# This tracks progress through BMM methodology Analysis, Planning, and Solutioning phases.
+# Implementation phase is tracked separately in sprint-status.yaml
+
+# STATUS DEFINITIONS:
+# ==================
+# Initial Status (before completion):
+#   - required: Must be completed to progress
+#   - optional: Can be completed but not required
+#   - recommended: Strongly suggested but not required
+#   - conditional: Required only if certain conditions met (e.g., if_has_ui)
+#
+# Completion Status:
+#   - {file-path}: File created/found (e.g., "docs/product-brief.md")
+#   - skipped: Optional/conditional workflow that was skipped
+
+generated: "2025-11-21T07:14:41Z"
+project: "ChillFlowers"
+project_type: "web"
+selected_track: "bmad-method"
+field_type: "greenfield"
+workflow_path: "paths/method-greenfield.yaml"
+workflow_status:
+  phase_0_discovery:
+    name: "Discovery (Optional)"
+    optional: true
+    workflows:
+      - id: "brainstorm-project"
+        status: "docs/brainstorming-session-results-2025-11-21.md"
+        optional: true
+        agent: "analyst"
+        command: "brainstorm-project"
+        included_by: "user_choice"
+        output: "docs/brainstorming-session-results-2025-11-21.md"
+        
+      - id: "research"
+        status: "required"
+        optional: true
+        agent: "analyst"
+        command: "research"
+        included_by: "user_choice"
+        output: ""
+        
+      - id: "product-brief"
+        status: "required"
+        optional: true
+        agent: "analyst"
+        command: "product-brief"
+        included_by: "user_choice"
+        output: ""
+        
+  phase_1_planning:
+    name: "Planning"
+    required: true
+    workflows:
+      - id: "prd"
+        status: "docs/prd.md"
+        required: true
+        agent: "pm"
+        command: "prd"
+        output: "docs/prd.md"
+        
+      - id: "validate-prd"
+        status: "optional"
+        optional: true
+        agent: "pm"
+        command: "validate-prd"
+        output: ""
+        
+      - id: "create-design"
+        status: "docs/ux-design-specification.md"
+        conditional: "if_has_ui"
+        agent: "ux-designer"
+        command: "create-design"
+        output: "docs/ux-design-specification.md"
+        
+  phase_2_solutioning:
+    name: "Solutioning"
+    required: true
+    workflows:
+      - id: "create-architecture"
+        status: "docs/architecture.md"
+        required: true
+        agent: "architect"
+        command: "create-architecture"
+        output: "docs/architecture.md"
+        
+      - id: "create-epics-and-stories"
+        status: "docs/epics.md"
+        required: true
+        agent: "pm"
+        command: "create-epics-and-stories"
+        output: "docs/epics.md"
+        
+      - id: "test-design"
+        status: "recommended"
+        recommended: true
+        agent: "tea"
+        command: "test-design"
+        output: ""
+        
+      - id: "validate-architecture"
+        status: "optional"
+        optional: true
+        agent: "architect"
+        command: "validate-architecture"
+        output: ""
+        
+      - id: "implementation-readiness"
+        status: "docs/implementation-readiness-report-2025-11-21.md"
+        required: true
+        agent: "architect"
+        command: "implementation-readiness"
+        output: "docs/implementation-readiness-report-2025-11-21.md"
+        
+  phase_3_implementation:
+    name: "Implementation"
+    required: true
+    workflows:
+      - id: "sprint-planning"
+        status: "docs/sprint-artifacts/sprint-status.yaml"
+        required: true
+        agent: "sm"
+        command: "sprint-planning"
+        output: "docs/sprint-artifacts/sprint-status.yaml"
+        note: "Creates sprint plan - subsequent work tracked there"
+

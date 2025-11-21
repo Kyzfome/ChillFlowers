@@ -1,0 +1,102 @@
+# Sprint Status for ChillFlowers
+# Generated: 2025-11-21T08:32:11Z
+# Project: ChillFlowers
+# Tracking System: file-system
+# Story Location: docs/sprint-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic exists in epic file but not contexted
+#   - contexted: Epic tech context created (required before drafting stories)
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - drafted: Story file created in stories folder
+#   - ready-for-dev: Draft approved and story context created
+#   - in-progress: Developer actively working on implementation
+#   - review: Under SM review (via code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - completed: Retrospective has been done
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epics should be 'contexted' before stories can be 'drafted'
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically drafts next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', SM reviews, then Dev moves to 'done'
+
+generated: 2025-11-21T08:32:11Z
+project: ChillFlowers
+tracking_system: file-system
+story_location: docs/sprint-artifacts
+
+development_status:
+  # Epic 1: Project Foundation
+  epic-1: backlog
+  1-1-initialize-react-project-with-vite: done
+  1-2-configure-tailwind-css: done
+  1-3-set-up-project-structure-and-base-components: done
+  epic-1-retrospective: optional
+  
+  # Epic 2: Core Flower Experience
+  epic-2: contexted
+  2-1-video-background-component: done
+  2-2-flower-display-component-centered-always-visible: done
+  2-3-flower-growth-stages-system: done
+  2-4-video-synchronization-with-growth-actions: done
+  epic-2-retrospective: optional
+  
+  # Epic 3: Tool System
+  epic-3: backlog
+  3-1-tool-panel-component-bottom-center: done
+  3-2-water-tool-button-and-display: done
+  3-3-water-tool-open-mini-game-modal: done
+  3-4-water-tool-use-water-on-flower: done
+  3-5-sun-tool-button-and-cooldown-display: done
+  3-6-sun-tool-use-sun-on-flower: done
+  3-7-nutrients-tool-button-and-currency-display: done
+  3-8-nutrients-tool-purchase-and-use: done
+  epic-3-retrospective: optional
+  
+  # Epic 4: Water Collection Mini-Game
+  epic-4: backlog
+  4-1-mini-game-modal-structure: done
+  4-2-mini-game-canvas-setup: done
+  4-3-falling-raindrops-rendering: done
+  4-4-click-to-catch-drops: done
+  4-5-bucket-fill-visualization: done
+  4-6-mini-game-completion-and-water-collection: done
+  4-7-mini-game-audio-rain-ambiance-and-drop-sounds: done
+  epic-4-retrospective: optional
+  
+  # Epic 5: Progress & Rewards
+  epic-5: done
+  5-1-currency-system-earning-and-display: done
+  5-2-currency-display-component: done
+  5-3-achievement-system-tracking-and-detection: done
+  5-4-achievement-modal-display: done
+  5-5-achievement-notifications: done
+  epic-5-retrospective: optional
+  
+  # Epic 6: Garden Collection
+  epic-6: done
+  6-1-plant-flower-in-garden: done
+  6-2-garden-view-component: done
+  6-3-garden-pot-component: done
+  6-4-navigation-between-growing-and-garden-views: done
+  epic-6-retrospective: optional
+  
+  # Epic 7: Persistence & Polish
+  epic-7: done
+  7-1-save-system-local-storage-integration: done
+  7-2-load-system-restore-game-state: done
+  7-3-responsive-design-mobile-support: done
+  7-4-accessibility-keyboard-navigation-and-screen-reader: done
+  7-5-performance-optimization-mini-game-60fps: done
+  7-6-final-polish-loading-states-and-error-handling: done
+  epic-7-retrospective: optional
+

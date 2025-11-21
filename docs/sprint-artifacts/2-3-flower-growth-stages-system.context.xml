@@ -1,0 +1,143 @@
+<story-context id="2-3-flower-growth-stages-system" v="1.0">
+  <metadata>
+    <epicId>2</epicId>
+    <storyId>2.3</storyId>
+    <title>Flower Growth Stages System</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T08:55:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/2-3-flower-growth-stages-system.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>the flower to progress through growth stages</iWant>
+    <soThat>I can see the flower growing from seed to bloom</soThat>
+    <tasks>
+      <task id="1" description="Implement growth stage state management">
+        <subtask>Add growth stage state to GameContext (currentStage, progress)</subtask>
+        <subtask>Define stage constants: seed, sprout, firstPetals, stemLeaves, bud, fullBloom</subtask>
+        <subtask>Create stage progression logic</subtask>
+      </task>
+      <task id="2" description="Create progress tracking system">
+        <subtask>Implement progress calculation: progress = (currentStageIndex / totalStages) + stageProgress</subtask>
+        <subtask>Track progress from 0.0 to 1.0</subtask>
+        <subtask>Update progress when tools are used (in future stories)</subtask>
+      </task>
+      <task id="3" description="Synchronize video with growth stages">
+        <subtask>Create function to map stage to video time position</subtask>
+        <subtask>Update video currentTime based on current stage</subtask>
+        <subtask>Use useEffect to sync video position with stage changes</subtask>
+      </task>
+      <task id="4" description="Add visual feedback for growth">
+        <subtask>Update Flower overlay component to show progress indicator</subtask>
+        <subtask>Prepare component structure for stage transitions</subtask>
+        <subtask>Ensure progress indicator is visible over video</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I am viewing a flower</given>
+      <when>I use tools to grow the flower</when>
+      <then>
+        <condition>Flower progresses through 5 stages: seed → sprout → first petals → stem/leaves → bud → full bloom</condition>
+        <condition>Stage changes are synchronized with video timelapse</condition>
+        <condition>Visual feedback shows growth progression</condition>
+        <condition>Progress indicator (0.0 to 1.0) tracks growth</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 2.3: Flower Growth Stages System</section>
+        <snippet>As a player, I want the flower to progress through growth stages, so that I can see the flower growing from seed to bloom. Use React state to track current stage and progress. Video currentTime syncs with stage (useEffect hook). Stage transitions: seed, sprout, firstPetals, stemLeaves, bud, fullBloom.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>State Management</section>
+        <snippet>React Context API for global state management. useState/useReducer for component-level state. GameContext provides flower progress, current stage, currency, water, sun cooldown, and other game state.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR1.2: Growth Stages</section>
+        <snippet>System shall progress through five growth stages: 1. Seed/sprout from ground, 2. First petals, 3. Stem and leaves growth, 4. Bud formation, 5. Full bloom. Each tool action shall advance growth slightly. Visual feedback shall indicate growth progression.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be modified - add growth stage state (currentStage, progress)</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/VideoBackground/VideoBackground.jsx</path>
+        <kind>component</kind>
+        <symbol>VideoBackground</symbol>
+        <reason>Component to be modified - add video sync logic with growth stages</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/Flower/Flower.jsx</path>
+        <kind>component</kind>
+        <symbol>Flower</symbol>
+        <reason>Component to be modified - add progress indicator overlay</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="useState" version="React 18+" required="true">State management for game state</package>
+        <package name="useEffect" version="React 18+" required="true">Video synchronization with stages</package>
+        <package name="createContext" version="React 18+" required="true">Global state context</package>
+        <package name="useContext" version="React 18+" required="true">Access game context</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>React Context API must be used for global state management (architecture decision)</description>
+    </constraint>
+    <constraint type="stages">
+      <description>Must have 5 growth stages: seed, sprout, firstPetals, stemLeaves, bud, fullBloom</description>
+    </constraint>
+    <constraint type="progress">
+      <description>Progress must be tracked from 0.0 to 1.0</description>
+    </constraint>
+    <constraint type="video-sync">
+      <description>Video currentTime must sync with growth stages using useEffect</description>
+    </constraint>
+    <constraint type="progress-calculation">
+      <description>Progress calculation: progress = (currentStageIndex / totalStages) + stageProgress</description>
+    </constraint>
+    <constraint type="overlay">
+      <description>Progress indicator must be visible overlay on Flower component</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <!-- No existing interfaces - first story with growth stages -->
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: stages progress, video syncs, progress indicator shows. Test stage transitions and video synchronization.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify flower progresses through 5 stages</idea>
+      <idea ac="AC1">Manually verify video syncs with stage changes</idea>
+      <idea ac="AC1">Manually verify progress indicator shows 0.0 to 1.0</idea>
+      <idea ac="AC1">Manually verify visual feedback for growth progression</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

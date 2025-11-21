@@ -1,0 +1,126 @@
+<story-context id="1-1-initialize-react-project-with-vite" v="1.0">
+  <metadata>
+    <epicId>1</epicId>
+    <storyId>1.1</storyId>
+    <title>Initialize React Project with Vite</title>
+    <status>ready-for-dev</status>
+    <generatedAt>2025-11-21T08:38:57Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/1-1-initialize-react-project-with-vite.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>developer</asA>
+    <iWant>a React project initialized with Vite</iWant>
+    <soThat>I have a fast development environment with hot module replacement</soThat>
+    <tasks>
+      <task id="1" description="Initialize React project with Vite">
+        <subtask>Run `npm create vite@latest . -- --template react`</subtask>
+        <subtask>Verify Node.js 18+ is installed</subtask>
+        <subtask>Verify package.json includes React 18+ and Vite dependencies</subtask>
+        <subtask>Verify basic project structure is created (src/, public/, index.html, vite.config.js)</subtask>
+      </task>
+      <task id="2" description="Verify development environment">
+        <subtask>Run `npm install` to install dependencies</subtask>
+        <subtask>Run `npm run dev` to start development server</subtask>
+        <subtask>Verify development server starts without errors</subtask>
+        <subtask>Verify hot module replacement works (make a change and see it reflect immediately)</subtask>
+        <subtask>Verify default React app displays in browser</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>The project directory is empty</given>
+      <when>I run the Vite + React initialization command</when>
+      <then>
+        <condition>React 18+ installed</condition>
+        <condition>Vite configured with React plugin</condition>
+        <condition>Basic project structure (src/, public/, index.html) created</condition>
+        <condition>Development server runs without errors</condition>
+        <condition>Hot module replacement works</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 1.1: Initialize React Project with Vite</section>
+        <snippet>As a developer, I want a React project initialized with Vite, so that I have a fast development environment with hot module replacement. Use: `npm create vite@latest . -- --template react`. Ensure Node.js 18+ is installed.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>ADR-001: React over Vanilla JavaScript</section>
+        <snippet>Decision to use React 18+ with Vite + Tailwind CSS instead of vanilla JavaScript. React provides component-based UI, rich ecosystem, and Tailwind integration. Vite provides fast development with HMR and optimized production builds.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Development Environment</section>
+        <snippet>Initial project setup: Create Vite + React project with `npm create vite@latest . -- --template react`. Install dependencies with `npm install`. Start dev server with `npm run dev`. Vite provides HMR, fast refresh, and optimized builds.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>Web App Specific Requirements</section>
+        <snippet>Browser Support Matrix: Chrome, Firefox, Safari, Edge (latest 2 versions). Minimum Requirements: HTML5 video support, CSS3 animations support, Local Storage API, JavaScript ES6+.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>Technology Stack Details</section>
+        <snippet>Frontend Framework: React 18+ with component-based UI. Build Tool: Vite for fast development and optimized production builds. Styling: Tailwind CSS for rapid styling with utility-first approach.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <!-- No existing code artifacts - this is the foundation story -->
+    </code>
+    <dependencies>
+      <ecosystem name="npm">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="react-dom" version="18+" required="true">React DOM renderer</package>
+        <package name="vite" version="latest" required="true">Build tool and dev server</package>
+        <package name="@vitejs/plugin-react" version="latest" required="true">Vite plugin for React</package>
+      </ecosystem>
+      <prerequisite name="Node.js" version="18+" required="true">JavaScript runtime environment</prerequisite>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>React 18+ must be used (ADR-001)</description>
+    </constraint>
+    <constraint type="architecture">
+      <description>Vite must be used as build tool for fast development experience</description>
+    </constraint>
+    <constraint type="project-structure">
+      <description>Basic structure must be created: src/, public/, index.html, vite.config.js</description>
+    </constraint>
+    <constraint type="browser-support">
+      <description>Must support Chrome, Firefox, Safari, Edge (latest 2 versions)</description>
+    </constraint>
+    <constraint type="development">
+      <description>Hot Module Replacement (HMR) must work for fast development iteration</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <!-- No existing interfaces - this is the foundation story -->
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (foundation setup). Verification is manual: development server runs, HMR works, default React app displays. Testing infrastructure will be set up in later stories if needed.</standards>
+    <locations>
+      <!-- No test locations yet - foundation story -->
+    </locations>
+    <ideas>
+      <!-- No test ideas - manual verification only for foundation setup -->
+    </ideas>
+  </tests>
+</story-context>
+

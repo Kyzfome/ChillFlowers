@@ -1,0 +1,141 @@
+<story-context id="3-7-nutrients-tool-button-and-currency-display" v="1.0">
+  <metadata>
+    <epicId>3</epicId>
+    <storyId>3.7</storyId>
+    <title>Nutrients Tool - Button and Currency Display</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T11:00:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/3-7-nutrients-tool-button-and-currency-display.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>a nutrients tool button showing price and currency</iWant>
+    <soThat>I know if I can afford nutrients</soThat>
+    <tasks>
+      <task id="1" description="Connect Nutrients tool button to GameContext">
+        <subtask>Import useGameContext hook (already imported)</subtask>
+        <subtask>Get currency state from GameContext</subtask>
+        <subtask>Display currency amount on button</subtask>
+      </task>
+      <task id="2" description="Update Nutrients tool button display">
+        <subtask>Show price displayed (e.g., "10 💰")</subtask>
+        <subtask>Show nutrients icon (🌿)</subtask>
+        <subtask>Style button appropriately (green background)</subtask>
+        <subtask>Ensure responsive design (works on mobile/tablet/desktop)</subtask>
+      </task>
+      <task id="3" description="Add button disabled state">
+        <subtask>Button disabled if insufficient currency</subtask>
+        <subtask>Button enabled if enough currency</subtask>
+        <subtask>Visual indicator shows affordability</subtask>
+      </task>
+      <task id="4" description="Test Nutrients tool button display">
+        <subtask>Verify currency amount is displayed</subtask>
+        <subtask>Verify price is displayed</subtask>
+        <subtask>Verify button is disabled/enabled based on currency</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I am viewing the tool panel</given>
+      <when>I look at the nutrients tool</when>
+      <then>
+        <condition>Nutrients icon (flask/bottle)</condition>
+        <condition>Price displayed (e.g., "10 💰")</condition>
+        <condition>Button disabled if insufficient currency</condition>
+        <condition>Button enabled if enough currency</condition>
+        <condition>Visual indicator shows affordability</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 3.7: Nutrients Tool - Button and Currency Display</section>
+        <snippet>As a player, I want a nutrients tool button showing price and currency, so that I know if I can afford nutrients. Price: 10 (configurable constant). Check: disabled={currency < price}. Display: {price} 💰 or currency icon.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>State Management</section>
+        <snippet>React Context API for global state management. GameContext provides currency state. Component-based structure with React.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR2.7: Nutrients Tool</section>
+        <snippet>Nutrients tool button shall display price and currency. Button shall be disabled if insufficient currency. Button shall be enabled if enough currency. Visual indicator shall show affordability.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/ToolPanel/ToolPanel.jsx</path>
+        <kind>component</kind>
+        <symbol>ToolPanel</symbol>
+        <reason>Component to be modified - connect Nutrients button to GameContext and display currency/price</reason>
+      </artifact>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context used - currency state already implemented</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useContext" version="React 18+" required="true">Access game context</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>React Context API must be used for state management (architecture decision)</description>
+    </constraint>
+    <constraint type="price-display">
+      <description>Price must be displayed as number with currency icon (e.g., "10 💰")</description>
+    </constraint>
+    <constraint type="disabled-state">
+      <description>Button must be disabled when currency < price</description>
+    </constraint>
+    <constraint type="visual-indicator">
+      <description>Visual indicator must show affordability (disabled/enabled state)</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Must provide currency state (already implemented in Story 2.3)</note>
+    </interface>
+    <interface>
+      <path>src/components/ToolPanel/ToolPanel.jsx</path>
+      <symbol>ToolPanel</symbol>
+      <note>Must connect to GameContext and display currency/price on Nutrients button</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: currency amount is displayed, price is displayed, button disabled/enabled based on currency. Test currency display on different screen sizes.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify nutrients icon is displayed</idea>
+      <idea ac="AC1">Manually verify price is displayed (e.g., "10 💰")</idea>
+      <idea ac="AC1">Manually verify button is disabled when currency < price</idea>
+      <idea ac="AC1">Manually verify button is enabled when currency >= price</idea>
+      <idea ac="AC1">Manually verify visual indicator shows affordability</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

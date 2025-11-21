@@ -1,0 +1,155 @@
+<story-context id="2-1-video-background-component" v="1.0">
+  <metadata>
+    <epicId>2</epicId>
+    <storyId>2.1</storyId>
+    <title>Video Background Component</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T08:50:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/2-1-video-background-component.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>a video background showing flower timelapse</iWant>
+    <soThat>I can see realistic flower growth</soThat>
+    <tasks>
+      <task id="1" description="Implement HTML5 video element">
+        <subtask>Add &lt;video&gt; element to VideoBackground component</subtask>
+        <subtask>Set video source from public/videos/ folder</subtask>
+        <subtask>Configure video attributes: muted, loop, autoPlay</subtask>
+        <subtask>Use React ref for video element control</subtask>
+      </task>
+      <task id="2" description="Style video for full viewport coverage">
+        <subtask>Use Tailwind: fixed inset-0 w-full h-full</subtask>
+        <subtask>Use object-cover to maintain aspect ratio</subtask>
+        <subtask>Set z-index to -10 (behind UI)</subtask>
+        <subtask>Ensure black background behind video</subtask>
+      </task>
+      <task id="3" description="Configure video playback">
+        <subtask>Set video to play automatically on load</subtask>
+        <subtask>Set video to loop continuously</subtask>
+        <subtask>Set video to muted (no sound)</subtask>
+        <subtask>Handle video loading states</subtask>
+      </task>
+      <task id="4" description="Center video and maintain aspect ratio">
+        <subtask>Use object-cover for responsive sizing</subtask>
+        <subtask>Ensure flower stays centered in viewport</subtask>
+        <subtask>Ensure video scales appropriately on different screen sizes</subtask>
+        <subtask>Test on multiple screen sizes</subtask>
+      </task>
+      <task id="5" description="Verify video positioning">
+        <subtask>Verify video is behind UI (z-index: -10)</subtask>
+        <subtask>Verify video doesn't overlap ToolPanel or Flower overlay</subtask>
+        <subtask>Verify black background is visible around video if needed</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>The app is loaded</given>
+      <when>I view the main screen</when>
+      <then>
+        <condition>HTML5 video element covering full viewport</condition>
+        <condition>Video displays flower timelapse</condition>
+        <condition>Video is centered and maintains aspect ratio</condition>
+        <condition>Video is muted and loops</condition>
+        <condition>Video plays automatically</condition>
+        <condition>Video is positioned behind UI (z-index)</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 2.1: Video Background Component</section>
+        <snippet>As a player, I want a video background showing flower timelapse, so that I can see realistic flower growth. Use React ref for video element control. CSS: fixed inset-0 w-full h-full object-cover -z-10 (Tailwind). Video source in public/videos/ folder.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Video Integration</section>
+        <snippet>HTML5 Video API with React refs for direct video element control. Video background with overlay interface. React refs provide full control over pause/resume and synchronization with game state.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR1.4: Video Background (Hybrid Approach - Option C)</section>
+        <snippet>System shall display video timelapse as background (full screen). Video shall pause/resume based on game state. Interface overlay shall display above video (z-index). Video shall synchronize with growth actions.</snippet>
+      </doc>
+      <doc>
+        <path>docs/brainstorming-session-results-2025-11-21.md</path>
+        <title>Brainstorming Session Results</title>
+        <section>Option C - Hybrid Approach</section>
+        <snippet>Video as background: Full screen video timelapse. Video control: Pause/resume when growing flower. Interface: Overlay above video (z-index). Video syncs with growth stages.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/VideoBackground/VideoBackground.jsx</path>
+        <kind>component</kind>
+        <symbol>VideoBackground</symbol>
+        <reason>Component to be modified - add HTML5 video element with React ref</reason>
+      </artifact>
+      <artifact>
+        <path>public/videos/</path>
+        <kind>directory</kind>
+        <symbol>videos</symbol>
+        <reason>Directory for video files - video timelapse will be placed here</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="html5">
+        <package name="video" version="HTML5" required="true">HTML5 video element for timelapse display</package>
+      </ecosystem>
+      <ecosystem name="react">
+        <package name="useRef" version="React 18+" required="true">React hook for video element reference</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>HTML5 Video API must be used with React refs for control (architecture decision)</description>
+    </constraint>
+    <constraint type="architecture">
+      <description>Video must be positioned behind UI (z-index: -10)</description>
+    </constraint>
+    <constraint type="styling">
+      <description>Use Tailwind CSS utilities: fixed inset-0 w-full h-full object-cover -z-10 bg-black</description>
+    </constraint>
+    <constraint type="video-attributes">
+      <description>Video must be: muted, loop, autoPlay for seamless background playback</description>
+    </constraint>
+    <constraint type="responsive">
+      <description>Video must maintain aspect ratio and center flower on all screen sizes</description>
+    </constraint>
+    <constraint type="video-source">
+      <description>Video source must be in public/videos/ folder for Vite to serve it</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <!-- No existing interfaces - first story with video -->
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: video plays, loops, is muted, positioned correctly. Test on multiple browsers (Chrome, Firefox, Safari, Edge) and screen sizes (desktop, tablet, mobile).</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify video element covers full viewport</idea>
+      <idea ac="AC1">Manually verify video plays automatically and loops</idea>
+      <idea ac="AC1">Manually verify video is muted</idea>
+      <idea ac="AC1">Manually verify video is behind UI (z-index)</idea>
+      <idea ac="AC1">Manually verify video maintains aspect ratio on different screen sizes</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

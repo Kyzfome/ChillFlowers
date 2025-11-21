@@ -1,0 +1,151 @@
+<story-context id="3-5-sun-tool-button-and-cooldown-display" v="1.0">
+  <metadata>
+    <epicId>3</epicId>
+    <storyId>3.5</storyId>
+    <title>Sun Tool - Button and Cooldown Display</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T10:30:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/3-5-sun-tool-button-and-cooldown-display.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>a sun tool button showing cooldown timer</iWant>
+    <soThat>I know when I can use the sun tool again</soThat>
+    <tasks>
+      <task id="1" description="Update Sun cooldown state management">
+        <subtask>Add cooldown timer logic to GameContext</subtask>
+        <subtask>Create countdown timer that updates every second</subtask>
+        <subtask>Store max cooldown value (e.g., 30 seconds)</subtask>
+        <subtask>Reset cooldown when sun is used</subtask>
+      </task>
+      <task id="2" description="Update Sun tool button display">
+        <subtask>Display cooldown timer on Sun button</subtask>
+        <subtask>Show cooldown as "XXs" (seconds remaining)</subtask>
+        <subtask>Disable button when cooldown > 0</subtask>
+        <subtask>Enable button when cooldown = 0</subtask>
+        <subtask>Add visual indicator (progress bar or timer)</subtask>
+      </task>
+      <task id="3" description="Style Sun tool button">
+        <subtask>Style button appropriately (yellow background)</subtask>
+        <subtask>Show disabled state when cooldown > 0</subtask>
+        <subtask>Show enabled state when cooldown = 0</subtask>
+        <subtask>Ensure responsive design (works on mobile/tablet/desktop)</subtask>
+      </task>
+      <task id="4" description="Test Sun tool button display">
+        <subtask>Verify cooldown timer is displayed</subtask>
+        <subtask>Verify cooldown counts down correctly</subtask>
+        <subtask>Verify button is disabled during cooldown</subtask>
+        <subtask>Verify button is enabled when cooldown = 0</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I am viewing the tool panel</given>
+      <when>I look at the Sun tool button</when>
+      <then>
+        <condition>Sun tool button displays current cooldown timer</condition>
+        <condition>Cooldown timer counts down from max cooldown to 0</condition>
+        <condition>Button is disabled when cooldown > 0</condition>
+        <condition>Button is enabled when cooldown = 0</condition>
+        <condition>Visual indicator shows cooldown progress (progress bar or timer)</condition>
+        <condition>Cooldown updates in real-time</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 3.5: Sun Tool - Button and Cooldown Display</section>
+        <snippet>As a player, I want a sun tool button showing cooldown timer, so that I know when I can use the sun tool again. Use useEffect with setInterval to countdown. Display: {cooldown > 0 ? `${cooldown}s` : 'Ready'}.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>State Management</section>
+        <snippet>React Context API for global state management. GameContext provides sunCooldown state. Timer logic using useEffect and setInterval aligns with React patterns.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR2.5: Sun Tool Cooldown</section>
+        <snippet>Sun tool button shall display cooldown timer. Cooldown shall count down from max cooldown to 0. Button shall be disabled during cooldown and enabled when cooldown expires.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be modified - add cooldown timer logic and countdown</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/ToolPanel/ToolPanel.jsx</path>
+        <kind>component</kind>
+        <symbol>ToolPanel</symbol>
+        <reason>Component to be modified - display cooldown on Sun button</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useState" version="React 18+" required="true">Cooldown state management</package>
+        <package name="useEffect" version="React 18+" required="true">Countdown timer with setInterval</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>React Context API must be used for state management (architecture decision)</description>
+    </constraint>
+    <constraint type="cooldown-timer">
+      <description>Cooldown timer must count down every second using useEffect and setInterval</description>
+    </constraint>
+    <constraint type="button-disabled">
+      <description>Button must be disabled when cooldown > 0 and enabled when cooldown = 0</description>
+    </constraint>
+    <constraint type="cooldown-display">
+      <description>Cooldown must be displayed as "XXs" (seconds remaining) or "Ready" when cooldown = 0</description>
+    </constraint>
+    <constraint type="max-cooldown">
+      <description>Max cooldown value should be 30 seconds (configurable)</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Must provide sunCooldown state and countdown timer logic (already has sunCooldown state, needs timer logic)</note>
+    </interface>
+    <interface>
+      <path>src/components/ToolPanel/ToolPanel.jsx</path>
+      <symbol>ToolPanel</symbol>
+      <note>Must display cooldown timer on Sun button and disable/enable button based on cooldown</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: cooldown timer displays, counts down, button disabled/enabled. Test cooldown timer on different screen sizes.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify cooldown timer is displayed on Sun button</idea>
+      <idea ac="AC1">Manually verify cooldown counts down from max to 0</idea>
+      <idea ac="AC1">Manually verify button is disabled when cooldown > 0</idea>
+      <idea ac="AC1">Manually verify button is enabled when cooldown = 0</idea>
+      <idea ac="AC1">Manually verify visual indicator shows cooldown progress</idea>
+      <idea ac="AC1">Manually verify cooldown updates in real-time</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

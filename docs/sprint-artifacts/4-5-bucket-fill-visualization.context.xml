@@ -1,0 +1,151 @@
+<story-context id="4-5-bucket-fill-visualization" v="1.0">
+  <metadata>
+    <epicId>4</epicId>
+    <storyId>4.5</storyId>
+    <title>Bucket Fill Visualization</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T12:30:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/4-5-bucket-fill-visualization.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>to see the bucket filling with water</iWant>
+    <soThat>I can track my progress toward collecting 10 drops</soThat>
+    <tasks>
+      <task id="1" description="Add bucket data structure">
+        <subtask>Define bucket object (fillLevel, maxCapacity, position, dimensions)</subtask>
+        <subtask>Create bucket state in CatchTheDrops component</subtask>
+        <subtask>Initialize bucket fill level (0)</subtask>
+      </task>
+      <task id="2" description="Implement bucket rendering">
+        <subtask>Render bucket shape at bottom of canvas</subtask>
+        <subtask>Render water level inside bucket (fills from bottom)</subtask>
+        <subtask>Style bucket appropriately (bucket color, water color)</subtask>
+        <subtask>Make bucket visible on dark background</subtask>
+      </task>
+      <task id="3" description="Update bucket fill level">
+        <subtask>Increase bucket fill when drop is caught</subtask>
+        <subtask>Update bucket fill level in state</subtask>
+        <subtask>Clamp fill level to max capacity</subtask>
+        <subtask>Show bucket full indicator when full</subtask>
+      </task>
+      <task id="4" description="Integrate bucket with drop catching">
+        <subtask>Connect onDropCaught callback to bucket fill</subtask>
+        <subtask>Update bucket fill level when drop is caught</subtask>
+        <subtask>Render bucket in render loop</subtask>
+      </task>
+      <task id="5" description="Update modal footer with bucket status">
+        <subtask>Show current bucket fill level</subtask>
+        <subtask>Show maximum bucket capacity</subtask>
+        <subtask>Update status in real-time</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I am catching drops</given>
+      <when>I view the bucket</when>
+      <then>
+        <condition>Bucket visualization on canvas</condition>
+        <condition>Water level rises as drops are caught</condition>
+        <condition>Water level shows current/max (e.g., "7/10")</condition>
+        <condition>Smooth animation as bucket fills</condition>
+        <condition>Visual indicator when bucket is full</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 4.5: Bucket Fill Visualization</section>
+        <snippet>As a player, I want to see the bucket filling with water, so that I can track my progress toward collecting 10 drops. Bucket rendering: drawBucket(ctx, fillLevel). Fill calculation: fillLevel = (dropsCaught / 10) * bucketHeight. Display: {dropsCaught}/10 text. Animation: smooth water level rise using easing. Full state: if (dropsCaught >= 10) { /* show full */ }.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Canvas API for Mini-Game</section>
+        <snippet>Canvas API for 60fps rendering. Bucket visualization at bottom of canvas. Water level animation with smooth easing.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR3.1: Water Collection Mini-Game</section>
+        <snippet>Mini-game shall show bucket filling with water. Bucket fill level shall increase as drops are caught. Bucket shall have maximum capacity (10 drops).</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+        <kind>component</kind>
+        <symbol>CatchTheDrops</symbol>
+        <reason>Component to be modified - add bucket rendering and fill level logic</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+        <kind>component</kind>
+        <symbol>WaterMiniGameModal</symbol>
+        <reason>Component to be modified - update footer with bucket status</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useState" version="React 18+" required="true">Bucket fill level state</package>
+        <package name="useEffect" version="React 18+" required="true">Bucket rendering in render loop</package>
+      </ecosystem>
+      <ecosystem name="browser">
+        <package name="Canvas API" version="HTML5" required="true">HTML5 Canvas API for rendering bucket</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="bucket-position">
+      <description>Bucket must be visualized at bottom of canvas</description>
+    </constraint>
+    <constraint type="fill-calculation">
+      <description>Bucket fill level must increase by 1 per caught drop (max 10 drops)</description>
+    </constraint>
+    <constraint type="water-animation">
+      <description>Water level must fill from bottom up with smooth animation</description>
+    </constraint>
+    <constraint type="full-indicator">
+      <description>Bucket full indicator must be visible when capacity reached</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+      <symbol>CatchTheDrops</symbol>
+      <note>Component must render bucket at bottom of canvas, show water level, update fill level when drops are caught, and provide bucket fill level to parent component</note>
+    </interface>
+    <interface>
+      <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+      <symbol>WaterMiniGameModal</symbol>
+      <note>Modal must display bucket fill level in footer (current/max format)</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: bucket renders, fill level increases, full indicator shows. Test bucket fill with different numbers of drops. Verify status updates in modal footer.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify bucket visualization on canvas</idea>
+      <idea ac="AC1">Manually verify water level rises as drops are caught</idea>
+      <idea ac="AC1">Manually verify water level shows current/max format</idea>
+      <idea ac="AC1">Manually verify smooth animation as bucket fills</idea>
+      <idea ac="AC1">Manually verify visual indicator when bucket is full</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

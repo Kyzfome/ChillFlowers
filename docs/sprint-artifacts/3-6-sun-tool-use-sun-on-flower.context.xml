@@ -1,0 +1,154 @@
+<story-context id="3-6-sun-tool-use-sun-on-flower" v="1.0">
+  <metadata>
+    <epicId>3</epicId>
+    <storyId>3.6</storyId>
+    <title>Sun Tool - Use Sun on Flower</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T10:45:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/3-6-sun-tool-use-sun-on-flower.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>to use the sun tool on the flower to make it grow</iWant>
+    <soThat>I can progress the flower when sun is available</soThat>
+    <tasks>
+      <task id="1" description="Add sun usage function to GameContext">
+        <subtask>Create useSun function in GameContext</subtask>
+        <subtask>Reset cooldown to max cooldown (30 seconds)</subtask>
+        <subtask>Call advanceGrowth function when sun is used</subtask>
+        <subtask>Prevent sun usage when cooldown > 0</subtask>
+      </task>
+      <task id="2" description="Connect Sun tool button to sun usage">
+        <subtask>Add useSun function call to Sun button</subtask>
+        <subtask>Handle sun usage from button click</subtask>
+        <subtask>Update cooldown display after usage</subtask>
+      </task>
+      <task id="3" description="Add visual feedback for sun usage">
+        <subtask>Add sun rays animation on Flower component</subtask>
+        <subtask>Show visual indicator when sun is used</subtask>
+        <subtask>Ensure animation is visible over video</subtask>
+      </task>
+      <task id="4" description="Test sun usage functionality">
+        <subtask>Verify cooldown resets when sun is used</subtask>
+        <subtask>Verify flower growth advances when sun is used</subtask>
+        <subtask>Verify visual feedback shows sun usage</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>the sun tool is available (cooldown = 0)</given>
+      <when>I click the sun tool on the flower</when>
+      <then>
+        <condition>Sun tool enters cooldown (e.g., 30 seconds)</condition>
+        <condition>Flower grows slightly (progress increases)</condition>
+        <condition>Visual feedback shows sunlight on flower</condition>
+        <condition>Animation shows sun rays on flower</condition>
+        <condition>Cooldown timer starts counting down</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 3.6: Sun Tool - Use Sun on Flower</section>
+        <snippet>As a player, I want to use the sun tool on the flower to make it grow, so that I can progress the flower when sun is available. Dispatch action: { type: 'USE_SUN' }. Update cooldown: sunCooldownRemaining = 30. Update flower progress. Use Framer Motion for sun ray animation. Check cooldown availability before allowing use.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>State Management</section>
+        <snippet>React Context API for global state management. GameContext provides sun cooldown state and advanceGrowth function. Component-based structure with React.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR2.6: Sun Tool Usage</section>
+        <snippet>Sun tool shall enter cooldown (30 seconds) when used. Flower shall grow slightly (progress increases) when sun is used. Visual feedback shall show sunlight on flower. Animation shall show sun rays on flower.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be modified - add useSun function</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/ToolPanel/ToolPanel.jsx</path>
+        <kind>component</kind>
+        <symbol>ToolPanel</symbol>
+        <reason>Component to be modified - connect sun usage to button</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/Flower/Flower.jsx</path>
+        <kind>component</kind>
+        <symbol>Flower</symbol>
+        <reason>Component to be modified - add sun rays animation</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useCallback" version="React 18+" required="true">Sun usage function</package>
+        <package name="useState" version="React 18+" required="true">Sun animation state</package>
+      </ecosystem>
+      <ecosystem name="framer-motion">
+        <package name="framer-motion" version="latest" required="false">Animation library for sun ray animation (optional for Story 3.6)</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>React Context API must be used for state management (architecture decision)</description>
+    </constraint>
+    <constraint type="cooldown-reset">
+      <description>Sun cooldown must reset to max cooldown (30 seconds) when sun is used</description>
+    </constraint>
+    <constraint type="growth-advancement">
+      <description>Flower growth must advance (via advanceGrowth function) when sun is used</description>
+    </constraint>
+    <constraint type="visual-feedback">
+      <description>Visual feedback must show sun rays animation when sun is used</description>
+    </constraint>
+    <constraint type="cooldown-check">
+      <description>Sun usage must be prevented when cooldown > 0</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Must provide useSun function that resets cooldown to MAX_SUN_COOLDOWN and calls advanceGrowth</note>
+    </interface>
+    <interface>
+      <path>src/components/Flower/Flower.jsx</path>
+      <symbol>Flower</symbol>
+      <note>Must show sun rays animation when sun is used</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: cooldown resets, flower growth advances, visual feedback shows. Test sun usage with cooldown system.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify sun cooldown resets to 30 seconds when sun is used</idea>
+      <idea ac="AC1">Manually verify flower growth advances when sun is used</idea>
+      <idea ac="AC1">Manually verify visual feedback shows sunlight on flower</idea>
+      <idea ac="AC1">Manually verify animation shows sun rays on flower</idea>
+      <idea ac="AC1">Manually verify cooldown timer starts counting down</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

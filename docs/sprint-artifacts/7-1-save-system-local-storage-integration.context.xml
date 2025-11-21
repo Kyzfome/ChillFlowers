@@ -1,0 +1,140 @@
+<story-context id="7-1-save-system-local-storage-integration" v="1.0">
+  <metadata>
+    <epicId>7</epicId>
+    <storyId>7.1</storyId>
+    <title>Save System - Local Storage Integration</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T15:00:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/7-1-save-system-local-storage-integration.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>my game progress to save automatically</iWant>
+    <soThat>I don't lose my progress when I close the browser</soThat>
+    <tasks>
+      <task id="1" description="Create useLocalStorage hook">
+        <subtask>Create custom hook for local storage operations</subtask>
+        <subtask>Handle save operations (localStorage.setItem)</subtask>
+        <subtask>Handle load operations (localStorage.getItem)</subtask>
+        <subtask>Handle errors gracefully (try-catch)</subtask>
+      </task>
+      <task id="2" description="Define game state structure for saving">
+        <subtask>Define what game state to save (current flower, currency, achievements, garden, etc.)</subtask>
+        <subtask>Create serializable game state object</subtask>
+        <subtask>Define save key (e.g., 'chillflowers_gameState')</subtask>
+      </task>
+      <task id="3" description="Implement auto-save on state changes">
+        <subtask>Save game state when relevant state changes</subtask>
+        <subtask>Use useEffect to trigger saves</subtask>
+        <subtask>Save without blocking UI (async or debounced)</subtask>
+        <subtask>Handle save errors gracefully</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I am playing the game</given>
+      <when>my game state changes (flower progress, currency, achievements, garden)</when>
+      <then>
+        <condition>Progress is saved to local storage automatically</condition>
+        <condition>All game state is persisted: current flower, currency, achievements, garden</condition>
+        <condition>Save happens without blocking UI</condition>
+        <condition>Save errors are handled gracefully</condition>
+        <condition>Progress persists between browser sessions</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 7.1: Save System - Local Storage Integration</section>
+        <snippet>As a player, I want my game progress to save automatically, so that I don't lose my progress when I close the browser. Hook: useLocalStorage(key, initialValue). Save: localStorage.setItem('chillflowers_gameState', JSON.stringify(state)). Save on state changes: useEffect(() => save(state), [state]). Error handling: try-catch with graceful degradation.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Persistence</section>
+        <snippet>Local Storage API for client-side persistence. Game state saved to localStorage. Auto-save on state changes. Load on app initialization.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR7: Progress Persistence</section>
+        <snippet>Game progress shall persist between browser sessions. Local storage shall be used for client-side persistence. Save/load operations shall be automatic.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/hooks/useLocalStorage.js</path>
+        <kind>hook</kind>
+        <symbol>useLocalStorage</symbol>
+        <reason>Hook to be implemented - local storage operations</reason>
+      </artifact>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be modified - add auto-save logic</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useState" version="React 18+" required="true">Local storage state management</package>
+        <package name="useEffect" version="React 18+" required="true">Auto-save on state changes</package>
+      </ecosystem>
+      <ecosystem name="browser">
+        <package name="localStorage API" version="Browser API" required="true">Local storage persistence</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="auto-save">
+      <description>Game state must save automatically when state changes</description>
+    </constraint>
+    <constraint type="non-blocking">
+      <description>Save operations must not block UI</description>
+    </constraint>
+    <constraint type="error-handling">
+      <description>Save errors must be handled gracefully (storage quota, disabled storage, etc.)</description>
+    </constraint>
+    <constraint type="state-structure">
+      <description>Game state structure must be serializable (JSON compatible)</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/hooks/useLocalStorage.js</path>
+      <symbol>useLocalStorage</symbol>
+      <note>Hook must provide save and load functions for local storage operations</note>
+    </interface>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Context must auto-save game state when relevant state changes</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: game state saves, loads correctly, persists between sessions. Test with different game states. Test error handling (storage quota, disabled storage).</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify game state saves automatically</idea>
+      <idea ac="AC1">Manually verify all game state is persisted</idea>
+      <idea ac="AC1">Manually verify saves don't block UI</idea>
+      <idea ac="AC1">Test error handling (disable storage, quota exceeded)</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

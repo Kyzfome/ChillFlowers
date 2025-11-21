@@ -1,0 +1,130 @@
+<story-context id="4-1-mini-game-modal-structure" v="1.0">
+  <metadata>
+    <epicId>4</epicId>
+    <storyId>4.1</storyId>
+    <title>Mini-Game Modal Structure</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T11:30:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/4-1-mini-game-modal-structure.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>a modal window for the mini-game</iWant>
+    <soThat>I can play the water collection game</soThat>
+    <tasks>
+      <task id="1" description="Update WaterMiniGameModal structure">
+        <subtask>Add modal header with title "Catch the Drops"</subtask>
+        <subtask>Add game area container (for canvas in Story 4.2)</subtask>
+        <subtask>Add modal footer with instructions/controls</subtask>
+        <subtask>Keep close button (X) in header</subtask>
+        <subtask>Style modal appropriately (centered, responsive)</subtask>
+      </task>
+      <task id="2" description="Add game instructions">
+        <subtask>Add instructions text (e.g., "Click falling raindrops to collect water")</subtask>
+        <subtask>Style instructions appropriately</subtask>
+        <subtask>Position instructions in header or footer</subtask>
+      </task>
+      <task id="3" description="Test modal structure">
+        <subtask>Verify modal has proper structure (header, game area, footer)</subtask>
+        <subtask>Verify modal displays title correctly</subtask>
+        <subtask>Verify modal is responsive</subtask>
+        <subtask>Verify close button works</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I click the water tool</given>
+      <when>the modal opens</when>
+      <then>
+        <condition>Modal covers screen with semi-transparent backdrop</condition>
+        <condition>Modal is centered on screen</condition>
+        <condition>Modal has close button (X)</condition>
+        <condition>Modal can be closed by clicking backdrop</condition>
+        <condition>Smooth fade-in animation</condition>
+        <condition>Modal content: bucket visualization and game area</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 4.1: Mini-Game Modal Structure</section>
+        <snippet>As a player, I want a modal window for the mini-game, so that I can play the water collection game. Modal: fixed inset-0 bg-black/80 z-50 flex items-center justify-center. Use Framer Motion: initial={{ opacity: 0 }} animate={{ opacity: 1 }}. Close handler: onClick backdrop or X button.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Modal Component</section>
+        <snippet>Modal component structure with overlay backdrop. Header, game area, footer layout. Responsive design with mobile-first approach.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR3.1: Water Collection Mini-Game</section>
+        <snippet>Mini-game modal shall have proper structure with header, game area, and footer. Modal shall display "Catch the Drops" title. Modal shall show game instructions.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+        <kind>component</kind>
+        <symbol>WaterMiniGameModal</symbol>
+        <reason>Component to be modified - update structure with header, game area, footer</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+      </ecosystem>
+      <ecosystem name="framer-motion">
+        <package name="framer-motion" version="latest" required="false">Animation library for fade-in animation (optional for Story 4.1)</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>Component-based structure with React must be used (architecture decision)</description>
+    </constraint>
+    <constraint type="modal-structure">
+      <description>Modal must have proper structure: header, game area, footer</description>
+    </constraint>
+    <constraint type="responsive">
+      <description>Modal must be responsive (works on mobile, tablet, desktop)</description>
+    </constraint>
+    <constraint type="game-area">
+      <description>Game area container must be ready for canvas integration (Story 4.2)</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+      <symbol>WaterMiniGameModal</symbol>
+      <note>Modal must have proper structure with header (title + instructions), game area (for canvas), and footer (controls)</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: modal structure, title display, responsive design. Test modal on different screen sizes.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify modal covers screen with semi-transparent backdrop</idea>
+      <idea ac="AC1">Manually verify modal is centered on screen</idea>
+      <idea ac="AC1">Manually verify modal has close button (X)</idea>
+      <idea ac="AC1">Manually verify modal can be closed by clicking backdrop</idea>
+      <idea ac="AC1">Manually verify modal content has bucket visualization and game area</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

@@ -1,0 +1,149 @@
+<story-context id="6-1-plant-flower-in-garden" v="1.0">
+  <metadata>
+    <epicId>6</epicId>
+    <storyId>6.1</storyId>
+    <title>Plant Flower in Garden</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T14:30:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/6-1-plant-flower-in-garden.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>to plant my fully grown flower in the garden</iWant>
+    <soThat>I can add it to my collection</soThat>
+    <tasks>
+      <task id="1" description="Add Plant in Garden button/action">
+        <subtask>Show button when flower reaches FULL_BLOOM stage</subtask>
+        <subtask>Button positioned appropriately (near progress or tool panel)</subtask>
+        <subtask>Button styled appropriately</subtask>
+        <subtask>Button disabled until flower is fully grown</subtask>
+      </task>
+      <task id="2" description="Implement flower planting logic">
+        <subtask>Add flower to garden collection array</subtask>
+        <subtask>Store flower metadata (stage, timestamp, growth time, etc.)</subtask>
+        <subtask>Reset current flower to SEED stage</subtask>
+        <subtask>Reset flower progress to 0</subtask>
+        <subtask>Update totalFlowersGrown counter (for achievements)</subtask>
+      </task>
+      <task id="3" description="Add garden collection state">
+        <subtask>Create garden collection array in GameContext</subtask>
+        <subtask>Store flowers with metadata</subtask>
+        <subtask>Provide functions to add flowers to garden</subtask>
+      </task>
+      <task id="4" description="Add visual feedback for planting">
+        <subtask>Show success message/notification</subtask>
+        <subtask>Visual animation or effect</subtask>
+        <subtask>Confirm flower was added to garden</subtask>
+      </task>
+      <task id="5" description="Award currency when planting">
+        <subtask>Award currency when flower is planted (e.g., 50 currency)</subtask>
+        <subtask>Update currency balance</subtask>
+        <subtask>Show currency award in feedback</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I have a fully grown flower (full bloom)</given>
+      <when>I click the "Plant" button</when>
+      <then>
+        <condition>"Plant" button appears when flower is fully grown</condition>
+        <condition>Clicking "Plant" adds flower to garden collection</condition>
+        <condition>Flower is removed from growing view</condition>
+        <condition>Currency is awarded (Story 5.1)</condition>
+        <condition>Achievement may unlock (Story 5.3)</condition>
+        <condition>New flower appears for growing</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 6.1: Plant Flower in Garden</section>
+        <snippet>As a player, I want to plant my fully grown flower in the garden, so that I can add it to my collection. Button: {progress >= 1.0 && <PlantButton />}. Dispatch: { type: 'PLANT_FLOWER', payload: { flowerData } }. Garden state: garden: [{ id, type, datePlanted }]. Award currency: dispatch currency action.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>State Management</section>
+        <snippet>React Context API for global state management. GameContext provides garden collection state and planting logic.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR6: Garden Collection</section>
+        <snippet>Garden collection shall store successfully grown flowers. Flowers shall be planted when fully grown. Garden collection shall persist between sessions.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be modified - add garden collection state and planting logic</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/Flower/Flower.jsx</path>
+        <kind>component</kind>
+        <symbol>Flower</symbol>
+        <reason>Component to be modified - add "Plant in Garden" button when fully grown</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useState" version="React 18+" required="true">Garden collection state management</package>
+        <package name="useCallback" version="React 18+" required="true">Planting function</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="plant-button">
+      <description>Plant button must only appear when flower is FULL_BLOOM stage (progress >= 1.0)</description>
+    </constraint>
+    <constraint type="garden-collection">
+      <description>Garden collection must store flowers with metadata (id, stage, timestamp, etc.)</description>
+    </constraint>
+    <constraint type="flower-reset">
+      <description>Current flower must reset to SEED stage after planting</description>
+    </constraint>
+    <constraint type="currency-award">
+      <description>Currency must be awarded when flower is planted (e.g., 50 currency)</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Context must provide garden collection state, plantFlower function, and flower metadata storage</note>
+    </interface>
+    <interface>
+      <path>src/components/Flower/Flower.jsx</path>
+      <symbol>Flower</symbol>
+      <note>Component must show "Plant in Garden" button when flower is FULL_BLOOM stage</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: button appears, flower planted, reset works, currency awarded. Test with different flower growth states. Verify garden collection stores flowers correctly.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify plant button appears when flower is fully grown</idea>
+      <idea ac="AC1">Manually verify flower is added to garden collection</idea>
+      <idea ac="AC1">Manually verify current flower resets correctly</idea>
+      <idea ac="AC1">Manually verify currency is awarded</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

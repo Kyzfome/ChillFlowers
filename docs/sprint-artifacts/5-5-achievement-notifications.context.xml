@@ -1,0 +1,159 @@
+<story-context id="5-5-achievement-notifications" v="1.0">
+  <metadata>
+    <epicId>5</epicId>
+    <storyId>5.5</storyId>
+    <title>Achievement Notifications</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T14:00:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/5-5-achievement-notifications.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>to see notifications when I unlock achievements</iWant>
+    <soThat>I feel rewarded and recognize my progress</soThat>
+    <tasks>
+      <task id="1" description="Create achievement notification component">
+        <subtask>Create notification component (toast-style)</subtask>
+        <subtask>Add achievement name and description</subtask>
+        <subtask>Add achievement icon (🏆)</subtask>
+        <subtask>Style notification appropriately</subtask>
+        <subtask>Position notification (top center or bottom right)</subtask>
+      </task>
+      <task id="2" description="Add notification animation">
+        <subtask>Add fade-in animation when notification appears</subtask>
+        <subtask>Add fade-out animation when notification disappears</subtask>
+        <subtask>Use Framer Motion or CSS animations</subtask>
+        <subtask>Smooth transitions</subtask>
+      </task>
+      <task id="3" description="Implement notification system">
+        <subtask>Detect newly unlocked achievements</subtask>
+        <subtask>Show notification when achievement is unlocked</subtask>
+        <subtask>Auto-hide notification after a few seconds (e.g., 3-5 seconds)</subtask>
+        <subtask>Handle multiple notifications (queue or stack)</subtask>
+      </task>
+      <task id="4" description="Integrate notification with achievement system">
+        <subtask>Connect notification to achievement unlock detection</subtask>
+        <subtask>Show notification in GameContext or App component</subtask>
+        <subtask>Update notification when achievements change</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I unlock an achievement</given>
+      <when>an achievement is unlocked</when>
+      <then>
+        <condition>Notification appears when achievement is unlocked</condition>
+        <condition>Notification shows achievement name and description</condition>
+        <condition>Notification appears in a visible location (e.g., top center or bottom right)</condition>
+        <condition>Notification fades out after a few seconds</condition>
+        <condition>Visual feedback is satisfying (animation, sound - optional)</condition>
+        <condition>Notification doesn't block gameplay</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 5.5: Achievement Notifications</section>
+        <snippet>As a player, I want to see notifications when I unlock achievements, so that I feel rewarded and recognize my progress. Notification component: Toast-style notification. Animation: Framer Motion for smooth transitions. Auto-hide: 3-5 seconds. Position: Top center or bottom right.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Animation</section>
+        <snippet>Framer Motion - React animation library for smooth UI animations (300ms ease). Toast-style notifications for non-intrusive feedback.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR5: Achievement System</section>
+        <snippet>Achievement system shall show notifications when achievements are unlocked. Notifications shall be non-intrusive and auto-hide.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/AchievementNotification/AchievementNotification.jsx</path>
+        <kind>component</kind>
+        <symbol>AchievementNotification</symbol>
+        <reason>Component to be created - achievement notification component</reason>
+      </artifact>
+      <artifact>
+        <path>src/App.jsx</path>
+        <kind>component</kind>
+        <symbol>App</symbol>
+        <reason>Component to be modified - add achievement notification display</reason>
+      </artifact>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be modified - track newly unlocked achievements for notifications</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useState" version="React 18+" required="true">Notification state management</package>
+        <package name="useEffect" version="React 18+" required="true">Notification display and auto-hide</package>
+      </ecosystem>
+      <ecosystem name="framer-motion">
+        <package name="framer-motion" version="latest" required="false">Animation library for smooth notifications (optional - can use CSS)</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="notification-appearance">
+      <description>Notification must appear when achievement is unlocked</description>
+    </constraint>
+    <constraint type="notification-content">
+      <description>Notification must show achievement name and description</description>
+    </constraint>
+    <constraint type="notification-auto-hide">
+      <description>Notification must fade out automatically after a few seconds (3-5 seconds)</description>
+    </constraint>
+    <constraint type="notification-position">
+      <description>Notification must be positioned in visible location (top center or bottom right)</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/components/AchievementNotification/AchievementNotification.jsx</path>
+      <symbol>AchievementNotification</symbol>
+      <note>Component must display achievement notification with name, description, icon, and auto-hide after a few seconds</note>
+    </interface>
+    <interface>
+      <path>src/App.jsx</path>
+      <symbol>App</symbol>
+      <note>App must display achievement notifications when achievements are unlocked</note>
+    </interface>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Context must track newly unlocked achievements and provide notification state</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: notification appears, shows correct info, fades out. Test with different achievements unlocking. Test multiple notifications.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify notification appears when achievement is unlocked</idea>
+      <idea ac="AC1">Manually verify notification shows achievement name and description</idea>
+      <idea ac="AC1">Manually verify notification fades out automatically</idea>
+      <idea ac="AC1">Test with multiple achievements unlocking</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

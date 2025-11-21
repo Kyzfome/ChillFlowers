@@ -1,0 +1,139 @@
+<story-context id="4-3-falling-raindrops-rendering" v="1.0">
+  <metadata>
+    <epicId>4</epicId>
+    <storyId>4.3</storyId>
+    <title>Falling Raindrops Rendering</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T12:00:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/4-3-falling-raindrops-rendering.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>raindrops to fall from the top</iWant>
+    <soThat>I can catch them to fill the bucket</soThat>
+    <tasks>
+      <task id="1" description="Add raindrop data structure">
+        <subtask>Define raindrop object (x, y, speed, radius)</subtask>
+        <subtask>Create array to store active raindrops</subtask>
+        <subtask>Add raindrop generation/spawning logic</subtask>
+      </task>
+      <task id="2" description="Implement raindrop rendering">
+        <subtask>Render raindrops on canvas (draw circles)</subtask>
+        <subtask>Use blue/cyan color for raindrops</subtask>
+        <subtask>Make raindrops visible on dark background</subtask>
+        <subtask>Update raindrop positions each frame</subtask>
+      </task>
+      <task id="3" description="Implement raindrop spawning system">
+        <subtask>Spawn raindrops periodically (e.g., every 1-2 seconds)</subtask>
+        <subtask>Randomize horizontal position (x)</subtask>
+        <subtask>Start raindrops at top of canvas (y = 0)</subtask>
+        <subtask>Set initial raindrop properties (speed, radius)</subtask>
+      </task>
+      <task id="4" description="Implement raindrop movement">
+        <subtask>Update raindrop y-position each frame</subtask>
+        <subtask>Remove raindrops that fall off bottom of canvas</subtask>
+        <subtask>Maintain consistent falling speed (meditative pace)</subtask>
+        <subtask>Ensure smooth animation (60fps)</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>the mini-game is active</given>
+      <when>I view the canvas</when>
+      <then>
+        <condition>Raindrops falling from top of canvas</condition>
+        <condition>Drops fall at meditative speed (slow)</condition>
+        <condition>2-3 drops appear simultaneously</condition>
+        <condition>Drops are visible and clickable (Story 4.4)</condition>
+        <condition>Drops animate smoothly (60fps)</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 4.3: Falling Raindrops Rendering</section>
+        <snippet>As a player, I want raindrops to fall from the top, so that I can catch them to fill the bucket. Drop class: { x, y, radius, speed, id }. Use requestAnimationFrame for 60fps. Drop speed: 2-3 px/frame (meditative pace). Spawn logic: spawnInterval creates 2-3 drops. Render loop: drawDrop(ctx, drop) in game loop.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Canvas API for Mini-Game</section>
+        <snippet>Canvas API for 60fps rendering. requestAnimationFrame for smooth animations. Meditative pace for relaxation focus.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR3.1: Water Collection Mini-Game</section>
+        <snippet>Mini-game shall show falling raindrops. Raindrops shall fall at meditative pace. Raindrops shall be visible and clickable.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+        <kind>component</kind>
+        <symbol>CatchTheDrops</symbol>
+        <reason>Component to be modified - add raindrop rendering and movement logic</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useState" version="React 18+" required="true">Raindrop array state</package>
+        <package name="useRef" version="React 18+" required="true">Canvas ref and spawn interval</package>
+        <package name="useEffect" version="React 18+" required="true">Raindrop spawning and cleanup</package>
+      </ecosystem>
+      <ecosystem name="browser">
+        <package name="Canvas API" version="HTML5" required="true">HTML5 Canvas API for rendering raindrops</package>
+        <package name="requestAnimationFrame" version="Browser API" required="true">60fps rendering loop</package>
+        <package name="setInterval" version="Browser API" required="true">Periodic raindrop spawning</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="performance">
+      <description>Raindrops must animate smoothly at 60fps using requestAnimationFrame</description>
+    </constraint>
+    <constraint type="meditative-pace">
+      <description>Raindrops must fall at meditative pace (slow, consistent speed: 2-3 px/frame)</description>
+    </constraint>
+    <constraint type="spawning">
+      <description>Raindrops must spawn periodically (2-3 drops simultaneously, every 1-2 seconds)</description>
+    </constraint>
+    <constraint type="visual">
+      <description>Raindrops must be visually distinct on dark background (blue/cyan color, round shape)</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/components/WaterMiniGame/CatchTheDrops.jsx</path>
+      <symbol>CatchTheDrops</symbol>
+      <note>Component must manage raindrop array state, spawn raindrops periodically, update positions each frame, and render raindrops on canvas</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: raindrops fall, random positions, periodic spawning, smooth animation. Test on different screen sizes. Check frame rate with browser DevTools (should be ~60fps).</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify raindrops fall from top of canvas</idea>
+      <idea ac="AC1">Manually verify raindrops fall at meditative speed (slow)</idea>
+      <idea ac="AC1">Manually verify 2-3 drops appear simultaneously</idea>
+      <idea ac="AC1">Manually verify smooth animation (60fps)</idea>
+      <idea ac="AC1">Check frame rate with browser DevTools</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

@@ -1,0 +1,151 @@
+<story-context id="2-4-video-synchronization-with-growth-actions" v="1.0">
+  <metadata>
+    <epicId>2</epicId>
+    <storyId>2.4</storyId>
+    <title>Video Synchronization with Growth Actions</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T09:10:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/2-4-video-synchronization-with-growth-actions.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>video to pause/resume based on game state</iWant>
+    <soThat>I can interact with tools without video continuing</soThat>
+    <tasks>
+      <task id="1" description="Implement video pause/resume state management">
+        <subtask>Add isInteracting state to GameContext</subtask>
+        <subtask>Create pause/resume functions for video control</subtask>
+        <subtask>Expose video ref to GameContext (via VideoBackground)</subtask>
+      </task>
+      <task id="2" description="Add pause/resume logic for tool usage">
+        <subtask>Pause video when tool is used (in Epic 3)</subtask>
+        <subtask>Resume video after growth animation completes</subtask>
+        <subtask>Sync video position with new growth stage</subtask>
+      </task>
+      <task id="3" description="Create growth animation system">
+        <subtask>Add visual feedback during pause (growth animation)</subtask>
+        <subtask>Handle growth progression during pause</subtask>
+        <subtask>Update video position when growth completes</subtask>
+      </task>
+      <task id="4" description="Test video synchronization">
+        <subtask>Verify video pauses when growth occurs</subtask>
+        <subtask>Verify video resumes after growth</subtask>
+        <subtask>Verify video position syncs with new stage</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>the video is playing</given>
+      <when>I interact with tools (water, sun, nutrients)</when>
+      <then>
+        <condition>Video pauses when I open mini-game modal</condition>
+        <condition>Video resumes when mini-game modal closes</condition>
+        <condition>Video pauses when I use tools on flower</condition>
+        <condition>Video resumes after tool action completes</condition>
+        <condition>Video syncs with growth stage changes</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 2.4: Video Synchronization with Growth Actions</section>
+        <snippet>As a player, I want video to pause/resume based on game state, so that I can interact with tools without video continuing. Use React useEffect to watch isInteracting state. Video ref controls: videoRef.current.pause(), videoRef.current.play(). Sync video position: videoRef.current.currentTime = getTimeForStage(stage).</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Video Control</section>
+        <snippet>Video pause/resume controlled via React refs. Video position syncs with growth stages. Video pauses during tool interactions and resumes after growth animations complete.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR1.3: Video Synchronization</section>
+        <snippet>Video shall pause when tools are used and resume after growth animations complete. Video position shall sync with growth stage changes. Video shall pause during mini-game modal interactions.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be modified - add isInteracting state and pause/resume functions</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/VideoBackground/VideoBackground.jsx</path>
+        <kind>component</kind>
+        <symbol>VideoBackground</symbol>
+        <reason>Component to be modified - add pause/resume video control based on isInteracting state</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/Flower/Flower.jsx</path>
+        <kind>component</kind>
+        <symbol>Flower</symbol>
+        <reason>Component to be modified - add growth animation during pause</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="useState" version="React 18+" required="true">State management for isInteracting</package>
+        <package name="useEffect" version="React 18+" required="true">Watch isInteracting state and control video</package>
+        <package name="useRef" version="React 18+" required="true">Video ref for pause/resume control</package>
+        <package name="createContext" version="React 18+" required="true">Global state context</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>React Context API must be used for global state management (architecture decision)</description>
+    </constraint>
+    <constraint type="video-control">
+      <description>Video must be controlled via React refs (videoRef.current.pause(), videoRef.current.play())</description>
+    </constraint>
+    <constraint type="pause-logic">
+      <description>Video must pause when isInteracting is true and resume when false</description>
+    </constraint>
+    <constraint type="video-sync">
+      <description>Video position must sync with growth stages after pause/resume</description>
+    </constraint>
+    <constraint type="growth-animation">
+      <description>Growth animation must show visual feedback during pause</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Must provide isInteracting state and pause/resume functions for video control</note>
+    </interface>
+    <interface>
+      <path>src/components/VideoBackground/VideoBackground.jsx</path>
+      <symbol>VideoBackground</symbol>
+      <note>Must expose video ref and control pause/resume based on isInteracting state</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: video pauses/resumes, syncs with growth stages. Test pause/resume logic with tool usage (in Epic 3).</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify video pauses when tool is used</idea>
+      <idea ac="AC1">Manually verify video resumes after tool action completes</idea>
+      <idea ac="AC1">Manually verify video syncs with growth stage changes</idea>
+      <idea ac="AC1">Manually verify video pauses during mini-game modal</idea>
+      <idea ac="AC1">Manually verify video resumes after mini-game modal closes</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

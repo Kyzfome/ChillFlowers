@@ -1,0 +1,138 @@
+<story-context id="3-1-tool-panel-component-bottom-center" v="1.0">
+  <metadata>
+    <epicId>3</epicId>
+    <storyId>3.1</storyId>
+    <title>Tool Panel Component (Bottom Center)</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T09:30:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/3-1-tool-panel-component-bottom-center.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>a tool panel at the bottom center of the screen</iWant>
+    <soThat>I can easily access tools to grow my flower</soThat>
+    <tasks>
+      <task id="1" description="Create ToolPanel component structure">
+        <subtask>Create ToolPanel component file</subtask>
+        <subtask>Position component at bottom center (fixed position)</subtask>
+        <subtask>Add semi-transparent background (backdrop-blur)</subtask>
+        <subtask>Add rounded corners and padding</subtask>
+      </task>
+      <task id="2" description="Add tool buttons">
+        <subtask>Create Water tool button</subtask>
+        <subtask>Create Sun tool button</subtask>
+        <subtask>Create Nutrients tool button</subtask>
+        <subtask>Add tool icons/labels</subtask>
+      </task>
+      <task id="3" description="Style tool panel">
+        <subtask>Ensure tool panel is always visible (z-index: 10)</subtask>
+        <subtask>Add semi-transparent background (black/60 with backdrop-blur)</subtask>
+        <subtask>Add rounded corners (rounded-t-lg for bottom panel)</subtask>
+        <subtask>Ensure responsive design (works on mobile/tablet/desktop)</subtask>
+      </task>
+      <task id="4" description="Test tool panel display">
+        <subtask>Verify tool panel is at bottom center</subtask>
+        <subtask>Verify tool panel is always visible</subtask>
+        <subtask>Verify tool panel is responsive</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I am viewing the main screen</given>
+      <when>I look at the bottom center</when>
+      <then>
+        <condition>Tool panel positioned at bottom center</condition>
+        <condition>Tool panel displays 3 tools: Water, Sun, Nutrients</condition>
+        <condition>Tool panel is always visible (overlay on video)</condition>
+        <condition>Tool panel has appropriate styling (semi-transparent background, rounded corners)</condition>
+        <condition>Tool panel is responsive (works on mobile, tablet, desktop)</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 3.1: Tool Panel Component (Bottom Center)</section>
+        <snippet>As a player, I want a tool panel at the bottom center of the screen, so that I can easily access tools for growing flowers. Use Tailwind: fixed bottom-0 left-1/2 transform -translate-x-1/2. Styling: bg-black/50 rounded-t-lg p-4 flex gap-4. Icons from React Icons (Heroicons subset). Responsive design for mobile/tablet.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Component Structure</section>
+        <snippet>Component-based structure with React. Tailwind CSS for styling. Responsive design with mobile-first approach. Tool panel positioned at bottom center (fixed position, z-index: 10).</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR2.1: Tool Panel</section>
+        <snippet>Tool panel shall be positioned at bottom center of screen. Panel shall display three tools: Water, Sun, Nutrients. Panel shall have semi-transparent black background with rounded top corners. Panel shall be always visible above video.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/ToolPanel/ToolPanel.jsx</path>
+        <kind>component</kind>
+        <symbol>ToolPanel</symbol>
+        <reason>Component to be created/updated - tool panel structure and styling</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="react-icons" version="latest" required="false">Icons library (optional for Story 3.1)</package>
+      </ecosystem>
+      <ecosystem name="tailwindcss">
+        <package name="tailwindcss" version="4.17" required="true">Utility-first CSS framework for styling</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>Component-based structure with React must be used (architecture decision)</description>
+    </constraint>
+    <constraint type="styling">
+      <description>Tailwind CSS must be used for styling (architecture decision)</description>
+    </constraint>
+    <constraint type="position">
+      <description>Tool panel must be positioned at bottom center (fixed position)</description>
+    </constraint>
+    <constraint type="z-index">
+      <description>Tool panel must have z-index: 10 (above video and flower overlay)</description>
+    </constraint>
+    <constraint type="responsive">
+      <description>Tool panel must be responsive (works on mobile, tablet, desktop)</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/components/ToolPanel/ToolPanel.jsx</path>
+      <symbol>ToolPanel</symbol>
+      <note>Component must be positioned at bottom center with semi-transparent background and three tool buttons</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: tool panel at bottom center, always visible, responsive. Test on multiple screen sizes: desktop (1920x1080), tablet (768px), mobile (375px).</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify tool panel is at bottom center</idea>
+      <idea ac="AC1">Manually verify tool panel displays 3 tools: Water, Sun, Nutrients</idea>
+      <idea ac="AC1">Manually verify tool panel is always visible (overlay on video)</idea>
+      <idea ac="AC1">Manually verify tool panel has appropriate styling</idea>
+      <idea ac="AC1">Manually verify tool panel is responsive (mobile/tablet/desktop)</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+

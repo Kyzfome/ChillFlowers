@@ -1,0 +1,154 @@
+<story-context id="3-3-water-tool-open-mini-game-modal" v="1.0">
+  <metadata>
+    <epicId>3</epicId>
+    <storyId>3.3</storyId>
+    <title>Water Tool - Open Mini-Game Modal</title>
+    <status>drafted</status>
+    <generatedAt>2025-11-21T10:00:00Z</generatedAt>
+    <generator>BMAD Story Context Workflow</generator>
+    <sourceStoryPath>docs/sprint-artifacts/3-3-water-tool-open-mini-game-modal.md</sourceStoryPath>
+  </metadata>
+
+  <story>
+    <asA>player</asA>
+    <iWant>clicking the water tool to open the mini-game</iWant>
+    <soThat>I can collect water by playing the mini-game</soThat>
+    <tasks>
+      <task id="1" description="Create mini-game modal component">
+        <subtask>Create WaterMiniGameModal component</subtask>
+        <subtask>Add modal overlay (backdrop)</subtask>
+        <subtask>Add modal content container</subtask>
+        <subtask>Add close button</subtask>
+        <subtask>Style modal appropriately (centered, semi-transparent backdrop)</subtask>
+      </task>
+      <task id="2" description="Add modal state management">
+        <subtask>Add isWaterModalOpen state to GameContext (or local state)</subtask>
+        <subtask>Create open/close functions for modal</subtask>
+        <subtask>Connect modal state to isInteracting (pause video)</subtask>
+      </task>
+      <task id="3" description="Connect Water tool button to modal">
+        <subtask>Add onClick handler to Water tool button</subtask>
+        <subtask>Open modal when button is clicked</subtask>
+        <subtask>Disable button when water is 0 (already implemented)</subtask>
+      </task>
+      <task id="4" description="Test modal functionality">
+        <subtask>Verify modal opens when Water button is clicked</subtask>
+        <subtask>Verify modal closes when close button is clicked</subtask>
+        <subtask>Verify video pauses when modal opens</subtask>
+        <subtask>Verify video resumes when modal closes</subtask>
+      </task>
+    </tasks>
+  </story>
+
+  <acceptanceCriteria>
+    <criterion id="AC1">
+      <given>I have the water tool available</given>
+      <when>I click the water tool button</when>
+      <then>
+        <condition>Modal opens smoothly (fade in animation)</condition>
+        <condition>Mini-game "Catch the Drops" appears</condition>
+        <condition>Video background pauses</condition>
+        <condition>Modal can be closed (X button or backdrop click)</condition>
+        <condition>Returning to main screen resumes video</condition>
+      </then>
+    </criterion>
+  </acceptanceCriteria>
+
+  <artifacts>
+    <docs>
+      <doc>
+        <path>docs/epics.md</path>
+        <title>ChillFlowers - Epic Breakdown</title>
+        <section>Story 3.3: Water Tool - Open Mini-Game Modal</section>
+        <snippet>As a player, I want clicking the water tool to open the mini-game, so that I can collect water by playing the mini-game. Modal component: CatchTheDrops.jsx (Story 4.1). Use Framer Motion for fade animation. Modal overlay: bg-black/80 fixed inset-0 z-50. Close handler: onClick backdrop or X button.</snippet>
+      </doc>
+      <doc>
+        <path>docs/architecture.md</path>
+        <title>Architecture</title>
+        <section>Modal Component</section>
+        <snippet>Modal component structure with overlay backdrop. State management via React Context or local state. Video pause/resume via isInteracting state.</snippet>
+      </doc>
+      <doc>
+        <path>docs/prd.md</path>
+        <title>ChillFlowers - Product Requirements Document</title>
+        <section>FR2.3: Water Tool Mini-Game</section>
+        <snippet>Water tool button shall open mini-game modal. Modal shall display "Catch the Drops" mini-game. Video shall pause when modal opens and resume when modal closes.</snippet>
+      </doc>
+    </docs>
+    <code>
+      <artifact>
+        <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+        <kind>component</kind>
+        <symbol>WaterMiniGameModal</symbol>
+        <reason>Component to be created - modal component for water mini-game</reason>
+      </artifact>
+      <artifact>
+        <path>src/components/ToolPanel/ToolPanel.jsx</path>
+        <kind>component</kind>
+        <symbol>ToolPanel</symbol>
+        <reason>Component to be modified - add onClick handler to Water button</reason>
+      </artifact>
+      <artifact>
+        <path>src/contexts/GameContext.jsx</path>
+        <kind>context</kind>
+        <symbol>GameContext</symbol>
+        <reason>Context to be modified - add isWaterModalOpen state (optional, or use local state)</reason>
+      </artifact>
+    </code>
+    <dependencies>
+      <ecosystem name="react">
+        <package name="react" version="18+" required="true">React library for component-based UI</package>
+        <package name="useState" version="React 18+" required="true">State management for modal open/close</package>
+        <package name="useEffect" version="React 18+" required="true">Connect modal state to isInteracting</package>
+      </ecosystem>
+      <ecosystem name="framer-motion">
+        <package name="framer-motion" version="latest" required="false">Animation library for fade animation (optional for Story 3.3)</package>
+      </ecosystem>
+    </dependencies>
+  </artifacts>
+
+  <constraints>
+    <constraint type="architecture">
+      <description>Component-based structure with React must be used (architecture decision)</description>
+    </constraint>
+    <constraint type="modal-overlay">
+      <description>Modal overlay must be semi-transparent backdrop (bg-black/80 fixed inset-0 z-50)</description>
+    </constraint>
+    <constraint type="video-pause">
+      <description>Video must pause when modal opens (via isInteracting state)</description>
+    </constraint>
+    <constraint type="modal-close">
+      <description>Modal must be closeable via close button or backdrop click</description>
+    </constraint>
+  </constraints>
+
+  <interfaces>
+    <interface>
+      <path>src/components/WaterMiniGame/WaterMiniGameModal.jsx</path>
+      <symbol>WaterMiniGameModal</symbol>
+      <note>Modal component must accept isOpen and onClose props. Modal must set isInteracting when open/closed.</note>
+    </interface>
+    <interface>
+      <path>src/contexts/GameContext.jsx</path>
+      <symbol>GameContext</symbol>
+      <note>Must provide isInteracting state and setIsInteracting function (already implemented in Story 2.4)</note>
+    </interface>
+  </interfaces>
+
+  <tests>
+    <standards>No automated tests required for this story (manual verification). Verify manually: modal opens/closes, video pauses/resumes. Test modal on different screen sizes.</standards>
+    <locations>
+      <!-- No test locations yet - manual verification -->
+    </locations>
+    <ideas>
+      <idea ac="AC1">Manually verify modal opens when Water button is clicked</idea>
+      <idea ac="AC1">Manually verify modal closes when close button is clicked</idea>
+      <idea ac="AC1">Manually verify modal closes when backdrop is clicked</idea>
+      <idea ac="AC1">Manually verify video pauses when modal opens</idea>
+      <idea ac="AC1">Manually verify video resumes when modal closes</idea>
+      <idea ac="AC1">Manually verify mini-game placeholder appears in modal</idea>
+    </ideas>
+  </tests>
+</story-context>
+
+
